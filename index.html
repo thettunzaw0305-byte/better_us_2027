@@ -1,0 +1,3110 @@
+```html
+<!DOCTYPE html>
+<html lang="my" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Better Us &amp; Better Me — ကိုကို &amp; မေ Interactive Checklist &amp; Planner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090b10',
+            surface: '#111520',
+            surfaceElev: '#171c2b',
+            rim: '#262e42'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      background-color: #090b10;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Myanmar', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d1018;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #28324a;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-obsidian text-slate-100 pb-24">
+
+  <!-- Toast Banner -->
+  <div id="toast-banner"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md transition-all duration-300 opacity-0 translate-y-4 pointer-events-none">
+    <div class="bg-surfaceElev/95 backdrop-blur-md text-white px-4 py-3 rounded-2xl shadow-2xl border border-indigo-400/35 flex items-center justify-between gap-3 text-xs sm:text-sm font-medium">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span id="toast-icon" class="text-base shrink-0">✨</span>
+        <span id="toast-text" class="truncate">သိမ်းဆည်းပြီးပါပြီ</span>
+      </div>
+      <button type="button" onclick="hideToast()"
+        class="text-slate-400 hover:text-white text-xs font-bold px-2 py-0.5 rounded-lg hover:bg-white/10 cursor-pointer shrink-0">✕</button>
+    </div>
+  </div>
+
+  <!-- Top Header & Summary Bar -->
+  <header class="bg-gradient-to-b from-[#151b2c] via-surface to-obsidian border-b border-rim pt-4 pb-4 px-3 sm:px-5">
+    <div class="max-w-6xl mx-auto space-y-4">
+
+      <!-- Title & Quick Actions -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="space-y-1">
+          <div class="inline-flex flex-wrap items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-[11px] font-bold">
+            <span>2027 BETTER US &amp; BETTER ME</span>
+            <span>•</span>
+            <span>24H SYNCED CHECKLIST &amp; PLANNER</span>
+            <span>•</span>
+            <span class="num">ကိုကို (28→30 • 3.5.1999) &amp; မေ (25→27 • 1.8.2002)</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight">
+            2027 Better Us &amp; Better Me — ကိုကို &amp; မေ Interactive Checklist &amp; Planner
+          </h1>
+          <p class="text-xs text-slate-400">
+            🎂 မေ ၃ (ကိုကို့မွေးနေ့ • 3.5.1999) • 🌸 ဩဂုတ် ၁ (မေ့မွေးနေ့ • 1.8.2002) • 💞 လစဉ် ၈ ရက် (Anniversary) • 24-Hour Synced Checklist &amp; စုငွေ
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" onclick="copyViberMessengerSummary()"
+            class="bg-rose-600 hover:bg-rose-500 active:scale-[0.99] text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-md shadow-rose-950/40 transition flex items-center gap-1.5 cursor-pointer">
+            <span>💌</span>
+            <span>Viber / Messenger Copy</span>
+          </button>
+          <button type="button" onclick="toggleBackupDrawer()"
+            class="bg-surfaceElev hover:bg-slate-800 text-slate-100 border border-rim text-xs font-bold px-3 py-2.5 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+            <span>💾</span>
+            <span>Backup / Reset</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Special Date Quick-Jump Strip -->
+      <div class="bg-surfaceElev/90 rounded-2xl p-3 border border-rim flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+          <span class="text-slate-300 mr-1">🌟 အထူးနေ့ရက် Mark:</span>
+          <button type="button" onclick="selectDay('2027-05-03')"
+            class="px-2.5 py-1 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/45 transition cursor-pointer num">
+            🎂 မေ ၃ • ကိုကို့မွေးနေ့
+          </button>
+          <button type="button" onclick="selectDay('2027-08-01')"
+            class="px-2.5 py-1 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/45 transition cursor-pointer num">
+            🌸 ဩဂုတ် ၁ • မေ့မွေးနေ့
+          </button>
+          <button type="button" onclick="jumpToNearestAnniversary()"
+            class="px-2.5 py-1 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/45 transition cursor-pointer num">
+            💞 လစဉ် ၈ ရက် • Anniversary နေ့
+          </button>
+        </div>
+        <div id="header-ship-status-pill"
+          class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-obsidian text-indigo-200 border border-rim num self-start sm:self-auto">
+          ⏳ သင်္ဘောမတက်ရသေး (Base ≥ 1,500/d)
+        </div>
+      </div>
+
+      <!-- JSON Backup / Restore / Reset Drawer -->
+      <div id="backup-panel" class="hidden bg-surfaceElev rounded-2xl p-4 border border-indigo-400/30 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-indigo-300">💾 LocalStorage JSON Backup, Restore &amp; Reset</div>
+            <div class="text-[11px] text-slate-400">ဒေတာအားလုံးကို JSON အဖြစ် ထုတ်ယူခြင်း၊ ပြန်ထည့်ခြင်း သို့မဟုတ် မူလအတိုင်း ပြန်စခြင်း</div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportJsonData()"
+              class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition cursor-pointer">
+              📤 Export &amp; Copy JSON
+            </button>
+            <button type="button" onclick="importJsonData()"
+              class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition cursor-pointer">
+              📥 Import JSON
+            </button>
+            <button type="button" onclick="resetPlannerData()"
+              class="bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-500/40 text-xs font-bold px-3 py-1.5 rounded-xl transition cursor-pointer">
+              ↻ Reset All
+            </button>
+          </div>
+        </div>
+        <textarea id="json-backup-textarea" rows="3"
+          placeholder="Export နှိပ်လျှင် JSON ထွက်လာပါမည် (သို့မဟုတ် Import လုပ်မည့် JSON ကို ဤနေရာတွင် ထည့်ပါ)..."
+          class="w-full text-xs font-mono bg-obsidian text-slate-200 border border-rim rounded-xl p-3 focus:outline-none focus:border-indigo-400"></textarea>
+      </div>
+
+      <!-- Row 1: Day Selector + 8-Glass Water + 09:15 Game / 10:30 Sleep Streak -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+
+        <!-- 1. Day Selector -->
+        <div class="lg:col-span-4 bg-surfaceElev rounded-2xl p-3.5 border border-rim space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-indigo-300 bg-indigo-500/15 border border-indigo-400/25 px-2.5 py-0.5 rounded-full">
+              📅 2027 Day Selector
+            </span>
+            <span id="header-day-counter" class="text-xs font-extrabold text-emerald-400 num">Day 1 / 365</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <select id="month-selector" onchange="onMonthSelect(this.value)"
+              class="text-xs font-bold bg-obsidian text-slate-100 border border-rim rounded-xl px-2.5 py-2 focus:outline-none focus:border-indigo-400">
+            </select>
+            <select id="day-selector" onchange="selectDay(this.value)"
+              class="text-xs font-bold bg-obsidian text-slate-100 border border-rim rounded-xl px-2.5 py-2 num focus:outline-none focus:border-indigo-400">
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between gap-1.5">
+            <button type="button" onclick="stepDay(-1)"
+              class="flex-1 bg-obsidian hover:bg-slate-800 text-slate-200 text-xs font-bold py-1.5 rounded-xl border border-rim transition cursor-pointer">
+              ← Prev Day
+            </button>
+            <button type="button" onclick="selectDay('2027-01-01')"
+              class="bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 text-[11px] font-bold px-2.5 py-1.5 rounded-xl transition cursor-pointer num">
+              Jan 1
+            </button>
+            <button type="button" onclick="stepDay(1)"
+              class="flex-1 bg-obsidian hover:bg-slate-800 text-slate-200 text-xs font-bold py-1.5 rounded-xl border border-rim transition cursor-pointer">
+              Next Day →
+            </button>
+          </div>
+
+          <div class="pt-1 border-t border-rim/70 flex flex-wrap items-center justify-between gap-1 text-[11px]">
+            <span id="day-meta-label" class="font-bold text-slate-300 num">Fri • Weekday</span>
+            <span id="day-special-tag" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">Standard Day</span>
+          </div>
+        </div>
+
+        <!-- 2. 8-Glass Water Tracker (250 ml x 8 = 2,000 ml) -->
+        <div class="lg:col-span-4 bg-surfaceElev rounded-2xl p-3.5 border border-sky-500/25 flex flex-col justify-between space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-sky-300 bg-sky-500/15 border border-sky-400/25 px-2.5 py-0.5 rounded-full">
+              💧 8-Glass Water Tracker (250 ml × 8)
+            </span>
+            <span id="water-summary-count" class="text-xs font-extrabold text-sky-300 num">0 / 8 Glasses</span>
+          </div>
+
+          <div id="water-glasses-grid" class="grid grid-cols-4 gap-1.5"></div>
+
+          <div class="flex items-center justify-between text-[11px] text-slate-400 pt-0.5">
+            <span id="water-ml-summary" class="font-semibold text-sky-200 num">0 ml / 2,000 ml</span>
+            <button type="button" onclick="resetDayWater()"
+              class="text-sky-300 hover:text-sky-200 hover:underline font-bold cursor-pointer">Reset</button>
+          </div>
+        </div>
+
+        <!-- 3. 09:15 PM Game Cutoff & 10:30 PM Sleep + Streak -->
+        <div class="lg:col-span-4 bg-gradient-to-br from-[#191d33] via-surfaceElev to-[#111827] rounded-2xl p-3.5 border border-indigo-400/30 flex flex-col justify-between space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-amber-300">🌙 09:15 ဂိမ်းပိတ် &amp; 10:30 အိပ်ရာဝင်</span>
+            <span class="bg-amber-500/15 border border-amber-400/35 text-amber-200 text-xs font-extrabold px-2.5 py-0.5 rounded-full num">
+              🔥 Streak: <span id="streak-value">0</span>d
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="game-cutoff-btn" onclick="toggleDailyDiscipline('gameCutoffDone')"
+              class="p-2 rounded-xl border text-left transition cursor-pointer bg-obsidian/70 border-rim hover:border-amber-400/50">
+              <div class="text-[10px] font-bold text-slate-400 num">09:15 PM Strict</div>
+              <div id="game-cutoff-label" class="text-xs font-extrabold text-white mt-0.5">🛑 ဂိမ်းပိတ်ရန်</div>
+            </button>
+
+            <button type="button" id="sleep-discipline-btn" onclick="toggleDailyDiscipline('sleepOnTimeDone')"
+              class="p-2 rounded-xl border text-left transition cursor-pointer bg-obsidian/70 border-rim hover:border-emerald-400/50">
+              <div class="text-[10px] font-bold text-slate-400 num">10:30 PM Strict</div>
+              <div id="sleep-discipline-label" class="text-xs font-extrabold text-white mt-0.5">😴 အိပ်ရာဝင်ရန်</div>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span>ည ၁ နာရီကျော် မအိပ်ရ စည်းကမ်း</span>
+            <div class="flex items-center gap-1.5 num">
+              <button type="button" onclick="changeStreak(1)"
+                class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-2 py-0.5 rounded-lg text-xs cursor-pointer">+</button>
+              <button type="button" onclick="changeStreak(-1)"
+                class="bg-obsidian hover:bg-slate-800 text-slate-200 border border-rim font-bold px-2 py-0.5 rounded-lg text-xs cursor-pointer">-</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Top-Level Summary Cards (Day / Month / 365-Day Annual / 3-Year 2027-2029) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <div class="p-2.5 rounded-xl bg-indigo-950/45 border border-indigo-500/25">
+          <div class="text-[10px] font-bold text-indigo-300">⚓ ကိုကို့ စုငွေ (Selected Day)</div>
+          <div id="sum-koko-day" class="text-sm sm:text-base font-extrabold text-white num mt-0.5">0 MMK</div>
+          <div id="sum-koko-day-diff" class="text-[10px] text-slate-400 num">Diff: +0</div>
+        </div>
+
+        <div class="p-2.5 rounded-xl bg-rose-950/35 border border-rose-500/25">
+          <div class="text-[10px] font-bold text-rose-300">🌸 မေ့ စုငွေ (Selected Day)</div>
+          <div id="sum-may-day" class="text-sm sm:text-base font-extrabold text-white num mt-0.5">0 MMK</div>
+          <div id="sum-may-day-diff" class="text-[10px] text-slate-400 num">Diff: +0</div>
+        </div>
+
+        <div class="p-2.5 rounded-xl bg-emerald-950/40 border border-emerald-500/30">
+          <div class="text-[10px] font-bold text-emerald-300">🤝 နှစ်ယောက်ပေါင်း (Day)</div>
+          <div id="sum-combined-day" class="text-sm sm:text-base font-extrabold text-emerald-300 num mt-0.5">0 MMK</div>
+          <div id="sum-day-diff" class="text-[10px] font-bold text-slate-300 num">Diff: +0</div>
+        </div>
+
+        <div class="p-2.5 rounded-xl bg-surfaceElev border border-rim">
+          <div class="text-[10px] font-bold text-slate-400">📅 Monthly Total</div>
+          <div id="sum-month-total" class="text-sm sm:text-base font-extrabold text-white num mt-0.5">0 MMK</div>
+          <div id="sum-month-diff" class="text-[10px] font-bold text-slate-400 num">Diff: +0</div>
+        </div>
+
+        <div class="p-2.5 rounded-xl bg-surfaceElev border border-rim">
+          <div class="text-[10px] font-bold text-indigo-300">🗓️ 2027 Annual (365d)</div>
+          <div id="sum-year-total" class="text-sm sm:text-base font-extrabold text-indigo-300 num mt-0.5">0 MMK</div>
+          <div id="sum-year-diff" class="text-[10px] font-bold text-slate-400 num">Diff: +0</div>
+        </div>
+
+        <div class="p-2.5 rounded-xl bg-amber-950/35 border border-amber-500/30">
+          <div class="text-[10px] font-bold text-amber-300">💍 3-Year (2027–2029)</div>
+          <div id="sum-3yr-total" class="text-sm sm:text-base font-extrabold text-amber-300 num mt-0.5">0 MMK</div>
+          <div id="sum-3yr-diff" class="text-[10px] font-bold text-amber-200/80 num">Diff: +0</div>
+        </div>
+      </div>
+
+      <!-- Special Date Banner (May 3, Aug 1, or Every 8th) -->
+      <div id="header-special-banner" class="hidden rounded-2xl p-3.5 border space-y-0.5"></div>
+
+    </div>
+  </header>
+
+  <!-- Sticky Navigation Tabs -->
+  <nav class="sticky top-0 z-30 bg-obsidian/95 backdrop-blur-md border-b border-rim px-3 py-2">
+    <div class="max-w-6xl mx-auto grid grid-cols-3 gap-1.5 bg-surface p-1.5 rounded-2xl border border-rim">
+      <button type="button" id="nav-tab-1" onclick="switchMainTab(1)"
+        class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition bg-indigo-600 text-white cursor-pointer">
+        ✅ 24h Interactive Checklist
+      </button>
+      <button type="button" id="nav-tab-2" onclick="switchMainTab(2)"
+        class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:bg-surfaceElev cursor-pointer">
+        💰 365-Day Savings Log
+      </button>
+      <button type="button" id="nav-tab-3" onclick="switchMainTab(3)"
+        class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:bg-surfaceElev cursor-pointer">
+        🛟 အရေးပေါ် • Medical • အပြစ် • အပိုစရိတ်
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-3 sm:px-5 pt-5 space-y-6">
+
+    <!-- TAB 1: 24-HOUR INTERACTIVE CHECKLIST (ကိုကို & မေ) -->
+    <section id="panel-tab-1" class="space-y-4">
+      <div class="bg-surfaceElev rounded-2xl p-4 sm:p-5 border border-rim space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="t1-heading-date" class="text-base sm:text-lg font-extrabold text-white num">Jan 1, 2027 (Fri)</h2>
+              <span id="t1-active-mode-badge"
+                class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
+                Weekday Mode
+              </span>
+            </div>
+            <p class="text-xs text-slate-400 mt-0.5">
+              24 နာရီ (00:00–24:00) လစ်လပ်မှုမရှိအောင် စီစဉ်ထားပြီး ကိုကို့ Checklist နဲ့ မေ့ Checklist ကို ညှိနှိုင်းသီးခြားစီ ခွဲထားပါသည်။
+            </p>
+          </div>
+
+          <!-- Schedule Mode Switcher -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="mode-btn-auto" onclick="setScheduleMode('auto')"
+              class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-indigo-600 text-white cursor-pointer">Auto</button>
+            <button type="button" id="mode-btn-weekday" onclick="setScheduleMode('weekday')"
+              class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-obsidian text-slate-300 border border-rim hover:bg-slate-800 cursor-pointer">Weekday (09–04 • Pick 03:45)</button>
+            <button type="button" id="mode-btn-weekend" onclick="setScheduleMode('weekend')"
+              class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-obsidian text-slate-300 border border-rim hover:bg-slate-800 cursor-pointer">Weekend (Sat)</button>
+            <button type="button" id="mode-btn-last_sat" onclick="setScheduleMode('last_sat')"
+              class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-obsidian text-slate-300 border border-rim hover:bg-slate-800 cursor-pointer">Last-Sat Training (12–3 PM)</button>
+            <button type="button" id="mode-btn-sunday" onclick="setScheduleMode('sunday')"
+              class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-obsidian text-slate-300 border border-rim hover:bg-slate-800 cursor-pointer">Sunday Reset</button>
+          </div>
+        </div>
+
+        <!-- View Mode & Bulk Actions -->
+        <div class="pt-2 border-t border-rim/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="person-filter-both" onclick="setPersonFilter('both')"
+              class="text-xs font-bold px-3 py-1.5 rounded-xl border transition cursor-pointer">
+              နှစ်ယောက်လုံး Side-by-Side
+            </button>
+            <button type="button" id="person-filter-koko" onclick="setPersonFilter('koko')"
+              class="text-xs font-bold px-3 py-1.5 rounded-xl border transition cursor-pointer">
+              ⚓ ကိုကို့ Checklist သက်သက်
+            </button>
+            <button type="button" id="person-filter-may" onclick="setPersonFilter('may')"
+              class="text-xs font-bold px-3 py-1.5 rounded-xl border transition cursor-pointer">
+              🌸 မေ့ Checklist သက်သက်
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="setAllDayTasks(true)"
+              class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
+              ✓ အကုန်ခြစ်ရန်
+            </button>
+            <button type="button" onclick="setAllDayTasks(false)"
+              class="bg-obsidian hover:bg-slate-800 text-slate-300 border border-rim text-[11px] font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
+              ↻ ပြန်ဖြုတ်ရန်
+            </button>
+          </div>
+        </div>
+
+        <!-- Separate Progress Bars -->
+        <div id="t1-progress-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div id="t1-koko-progress-box" class="p-3 rounded-xl bg-obsidian/80 border border-indigo-500/30 space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-indigo-300">⚓ ကိုကို့ 24h Checklist Progress</span>
+              <span id="t1-koko-progress-text" class="text-emerald-300 num">0 / 0 (0%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-surface rounded-full overflow-hidden border border-rim">
+              <div id="t1-koko-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-sky-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div id="t1-may-progress-box" class="p-3 rounded-xl bg-obsidian/80 border border-rose-500/30 space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-rose-300">🌸 မေ့ 24h Checklist Progress</span>
+              <span id="t1-may-progress-text" class="text-emerald-300 num">0 / 0 (0%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-surface rounded-full overflow-hidden border border-rim">
+              <div id="t1-may-progress-bar" class="h-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Separated 24h Daily Checklist Columns -->
+      <div id="t1-schedule-container" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div id="t1-koko-column" class="bg-surfaceElev rounded-2xl p-3.5 border border-indigo-500/30 space-y-2.5">
+          <div class="flex items-center justify-between border-b border-rim pb-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-indigo-300">⚓ ကိုကို့ 24h Checklist (00:00–24:00)</h3>
+              <p class="text-[11px] text-slate-400">06:00 ထ • Bath/Meals/Cardio • မုန့်ဖိုး ၃,၀၀၀ (ကြိုပို့ ၁,၀၀၀ • စုငွေ ≥ ၁,၅၀၀) • Synced မေ Time</p>
+            </div>
+            <span id="t1-koko-badge-count" class="text-xs font-extrabold bg-indigo-500/20 text-indigo-200 px-2.5 py-1 rounded-lg num">0/0</span>
+          </div>
+          <div id="t1-koko-schedule-list" class="space-y-2"></div>
+        </div>
+
+        <div id="t1-may-column" class="bg-surfaceElev rounded-2xl p-3.5 border border-rose-500/30 space-y-2.5">
+          <div class="flex items-center justify-between border-b border-rim pb-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-rose-300">🌸 မေ့ 24h Checklist (00:00–24:00)</h3>
+              <p class="text-[11px] text-slate-400">ရုံး 09:00–04:00 • Training 12:00–03:00 • 🇰🇷 ကိုရီးယားစာ • Synced ကိုကို Time • လစာ ၄၀၀k</p>
+            </div>
+            <span id="t1-may-badge-count" class="text-xs font-extrabold bg-rose-500/20 text-rose-200 px-2.5 py-1 rounded-lg num">0/0</span>
+          </div>
+          <div id="t1-may-schedule-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Custom Item Form Per Person -->
+      <div class="bg-surfaceElev rounded-2xl p-4 border border-rim space-y-2.5">
+        <div class="text-xs font-bold text-indigo-300">
+          ➕ Custom Checklist Item ထည့်ရန် (<span id="t1-custom-date" class="num text-white">Jan 1, 2027</span>)
+        </div>
+        <form onsubmit="addCustomScheduleItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+          <select id="custom-item-person"
+            class="sm:col-span-3 text-xs font-bold bg-obsidian text-slate-100 border border-rim rounded-xl px-3 py-2 focus:outline-none focus:border-indigo-400">
+            <option value="koko">⚓ ကိုကို့ Checklist ထဲသို့</option>
+            <option value="may">🌸 မေ့ Checklist ထဲသို့</option>
+          </select>
+          <input id="custom-item-time" type="text" placeholder="အချိန် (e.g. 06:30 PM)"
+            class="sm:col-span-2 text-xs bg-obsidian text-slate-100 border border-rim rounded-xl px-3 py-2 num focus:outline-none focus:border-indigo-400" />
+          <input id="custom-item-title" type="text" required placeholder="လုပ်ဆောင်မည့် အချက်..."
+            class="sm:col-span-5 text-xs bg-obsidian text-slate-100 border border-rim rounded-xl px-3 py-2 focus:outline-none focus:border-indigo-400" />
+          <button type="submit"
+            class="sm:col-span-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-4 py-2 rounded-xl transition cursor-pointer">
+            + ထည့်မည်
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 2: 365-DAY SAVINGS LOG -->
+    <section id="panel-tab-2" class="hidden space-y-4">
+
+      <div class="bg-surfaceElev rounded-2xl p-4 sm:p-5 border border-rim space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-white">
+              💰 365-Day Savings Log (ရှင်းလင်းစွာ ခွဲထားသော View များ)
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              ကိုကို့ စာရင်းနဲ့ မေ့ စာရင်း ရောထွေးမနေစေရန် View တစ်ခုစီကို သီးခြားစီ ရှင်းလင်းပြတ်သားစွာ ခွဲထုတ်ထားပါသည်။
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" onclick="setSavingsViewMonthStatus(true)"
+              class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">
+              ✓ ဒီလ Saved ခြစ်မည်
+            </button>
+            <button type="button" onclick="setSavingsViewMonthStatus(false)"
+              class="bg-obsidian hover:bg-slate-800 text-slate-300 border border-rim text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">
+              ↻ ဒီလ Clear လုပ်မည်
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Prominent Distinct Savings Views -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" id="sav-view-koko" onclick="setSavingsView('koko')"
+            class="p-3 rounded-2xl border text-left transition cursor-pointer">
+            <div class="text-xs sm:text-sm font-extrabold">⚓ ကိုကို့ စုငွေ (365d)</div>
+            <div id="sav-pill-koko-total" class="text-[11px] font-bold num mt-0.5 opacity-90">0 MMK • Pre/Onboard Ship</div>
+          </button>
+
+          <button type="button" id="sav-view-may" onclick="setSavingsView('may')"
+            class="p-3 rounded-2xl border text-left transition cursor-pointer">
+            <div class="text-xs sm:text-sm font-extrabold">🌸 မေ့ စုငွေ (365d)</div>
+            <div id="sav-pill-may-total" class="text-[11px] font-bold num mt-0.5 opacity-90">0 MMK • Daily + 100k/mo</div>
+          </button>
+
+          <button type="button" id="sav-view-combined" onclick="setSavingsView('combined')"
+            class="p-3 rounded-2xl border text-left transition cursor-pointer">
+            <div class="text-xs sm:text-sm font-extrabold">🤝 နှစ်ယောက်ပေါင်း</div>
+            <div id="sav-pill-both-total" class="text-[11px] font-bold num mt-0.5 opacity-90">0 MMK • ကိုကို &amp; မေ Summary</div>
+          </button>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="space-y-2 pt-2 border-t border-rim/70">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-slate-400">📆 Filter ရွေးချယ်ရန်:</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="sav-filter-month" onclick="setSavingsFilterMode('month')"
+                class="text-[11px] font-bold px-2.5 py-1 rounded-xl border transition cursor-pointer">
+                လအလိုက် (Selected Month)
+              </button>
+              <button type="button" id="sav-filter-special" onclick="setSavingsFilterMode('special')"
+                class="text-[11px] font-bold px-2.5 py-1 rounded-xl border transition cursor-pointer">
+                🌟 Special Days Only (May 3 / Aug 1 / 8th)
+              </button>
+              <button type="button" id="sav-filter-all365" onclick="setSavingsFilterMode('all365')"
+                class="text-[11px] font-bold px-2.5 py-1 rounded-xl border transition cursor-pointer">
+                🗓️ All 365 Days
+              </button>
+            </div>
+          </div>
+
+          <div id="t2-month-tabs" class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-12 gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- VIEW 1: ⚓ ကိုကို့ စုငွေ (365d) -->
+      <div id="t2-panel-koko" class="hidden space-y-4">
+        <div class="bg-surfaceElev rounded-2xl p-4 sm:p-5 border border-indigo-500/35 space-y-3">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-indigo-300">
+                ⚓ ကိုကို့ 365-Day Shipping Savings (သင်္ဘောမတက်ခင် vs သင်္ဘောပေါ်ရောက်ချိန်)
+              </h3>
+              <p class="text-xs text-slate-400">
+                သင်္ဘောမတက်ခင် Base Target အနည်းဆုံး ၁,၅၀၀ ကျပ်/ရက်။ Agent ခေါ်၍ သင်္ဘောပေါ်ရောက်ချိန် Target နှင့် စတင်သည့်နေ့ကို ဤနေရာမှ ညှိနိုင်ပါသည်။
+              </p>
+            </div>
+            <div id="t2-koko-view-kpi" class="text-sm font-extrabold text-emerald-300 bg-obsidian px-3.5 py-2 rounded-xl border border-rim num shrink-0">
+              0 MMK
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 pt-1">
+            <div class="p-2.5 rounded-xl bg-obsidian border border-rim space-y-1">
+              <div class="text-[10px] font-bold text-indigo-300">⏳ Pre-Ship Base Target/Day</div>
+              <input id="koko-pre-target-input" type="number" step="500" min="500"
+                onchange="updateKokoShipConfig()"
+                class="w-full bg-surfaceElev text-white border border-rim rounded-xl px-2.5 py-1 text-xs font-extrabold num" />
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-obsidian border border-emerald-500/30 space-y-1">
+              <div class="text-[10px] font-bold text-emerald-300">🚢 Onboard Ship Target/Day</div>
+              <input id="koko-onboard-target-input" type="number" step="1000" min="1500"
+                onchange="updateKokoShipConfig()"
+                class="w-full bg-surfaceElev text-white border border-rim rounded-xl px-2.5 py-1 text-xs font-extrabold num" />
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-obsidian border border-amber-500/30 space-y-1">
+              <div class="text-[10px] font-bold text-amber-300">📅 Agent ခေါ် / သင်္ဘောတက်စတင်နေ့</div>
+              <input id="koko-onboard-start-input" type="date" min="2027-01-01" max="2027-12-31"
+                onchange="updateKokoShipConfig()"
+                class="w-full bg-surfaceElev text-white border border-rim rounded-xl px-2.5 py-1 text-xs font-bold num" />
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-obsidian border border-rim flex flex-col justify-between">
+              <div class="text-[10px] font-bold text-slate-400">Current Active Mode</div>
+              <button type="button" onclick="toggleShipPhaseQuick()" id="koko-mode-toggle-btn"
+                class="mt-1 text-xs font-extrabold px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer transition text-center">
+                ⏳ Pre-Ship (1,500+)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="t2-koko-rows" class="space-y-2"></div>
+      </div>
+
+      <!-- VIEW 2: 🌸 မေ့ စုငွေ (365d) -->
+      <div id="t2-panel-may" class="hidden space-y-4">
+        <div class="bg-surfaceElev rounded-2xl p-4 sm:p-5 border border-rose-500/35 space-y-3">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-rose-300">
+                🌸 မေ့ 365-Day Savings &amp; Monthly 100,000 MMK Pre-Save (လစာ ၄၀၀,၀၀၀)
+              </h3>
+              <p class="text-xs text-slate-400">
+                မေ့ လစဉ် ၁၀၀,၀၀၀ ကျပ် ကြိုဖယ်စုမှုနှင့် နေ့စဉ် စုငွေ (Weekday 3,000 / Weekend 5,000 • အတိုးအလျော့ ညှိနိုင်) ကို သီးခြားစီ မှတ်တမ်းတင်နိုင်ပါသည်။
+              </p>
+            </div>
+            <div id="t2-may-view-kpi" class="text-sm font-extrabold text-rose-200 bg-obsidian px-3.5 py-2 rounded-xl border border-rim num shrink-0">
+              0 MMK
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-obsidian/90 border border-rose-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="text-xs">
+              <span id="may-presave-month-label" class="font-extrabold text-rose-200 num">Jan (ဇန်နဝါရီ)</span>
+              <span class="text-slate-300"> • မေ့ လစဉ် ၁၀၀,၀၀၀ ကြိုဖယ်စု:</span>
+              <span id="may-presave-year-total-badge" class="font-extrabold text-emerald-300 num ml-1">0 / 1,200,000 MMK (2027)</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <input id="may-presave-amt-input" type="number" step="5000" min="0"
+                onchange="updateMayPresaveAmount(this.value)"
+                class="w-28 bg-surfaceElev text-white border border-rim rounded-xl px-2.5 py-1 text-xs font-extrabold num" />
+              <label class="inline-flex items-center gap-1.5 bg-surfaceElev px-3 py-1 rounded-xl border border-rim cursor-pointer select-none">
+                <input id="may-presave-chk" type="checkbox" onchange="toggleMayPresave()"
+                  class="w-4 h-4 rounded text-rose-500 cursor-pointer" />
+                <span id="may-presave-chk-label" class="text-xs font-bold text-slate-200">ဖယ်ပြီး</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div id="t2-may-rows" class="space-y-2"></div>
+      </div>
+
+      <!-- VIEW 3: 🤝 နှစ်ယောက်ပေါင်း -->
+      <div id="t2-panel-combined" class="hidden space-y-4">
+        <div id="t2-combined-kpis" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        <div id="t2-combined-rows" class="space-y-2"></div>
+      </div>
+
+      <!-- 12-Month 2027 Overview Grid -->
+      <div class="bg-surfaceElev rounded-2xl p-4 sm:p-5 border border-rim space-y-3">
+        <h3 class="text-sm sm:text-base font-extrabold text-white">📊 2027 12-Month Savings Overview (ကိုကို &amp; မေ)</h3>
+        <div id="t2-yearly-months-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5"></div>
+      </div>
+
+    </section>
+
+    <!-- TAB 3: အရေးပေါ်ငွေ • MEDICAL • အပြစ် • အပိုစရိတ် • ROADMAP -->
+    <section id="panel-tab-3" class="hidden space-y-5">
+
+      <!-- 1. အရေးပေါ် သုံးငွေ -->
+      <div class="bg-surfaceElev rounded-2xl p-4 sm:p-5 border border-sky-500/35 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/35 px-2.5 py-0.5 rounded-full">
+              🛟 အရေးပေါ် သုံးငွေ (Emergency Reserve)
+            </span>
+            <h2 class="text-base sm:text-lg font-extrabold text-white mt-1">
+              ကိုကို &amp; မေ အရေးပေါ်ရန်ပုံငွေ — ကျန်းမာရေးစရိတ် နှင့် ကုန်ပစ္စည်းဝယ်စရိတ်
+            </h2>
+            <p class="text-xs text-slate-400">
+              ပုံမှန်စုငွေထဲမှ သီးခြားခွဲထားသော အရေးပေါ်သုံးငွေ Target နှင့် လက်ကျန်များကို ချိန်ညှိမှတ်သားနိုင်ပါသည်။
+            </p>
+          </div>
+          <div id="emergency-total-badge" class="text-sm font-extrabold text-sky-200 bg-sky-500/15 border border-sky-400/35 px-3.5 py-1.5 rounded-xl num shrink-0">
+            Total Reserve: 0 MMK
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-3.5 rounded-2xl bg-obsidian/90 border border-rose-500/30 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs sm:text-sm font-extrabold text-rose-300">🩺 ကျန်းမာရေးစရိတ် (Medical Emergency)</span>
+              <span id="em-health-pct" class="text-[11px] font-bold text-rose-200 num">0%</span>
+            </div>
+            <div id="em-health-balance" class="text-lg font-extrabold text-white num">0 MMK</div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="text-slate-400 shrink-0">Target:</span>
+              <input id="em-health-target" type="number" step="10000" min="0"
+                onchange="updateEmergencyTarget('health', this.value)"
+                class="w-full bg-surfaceElev text-white border border-rim rounded-xl px-2.5 py-1 text-xs font-bold num" />
+            </div>
+            <div class="flex flex-wrap gap-1.5 num">
+              <button type="button" onclick="adjustEmergency('health', 10000)" class="text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg cursor-pointer">+10,000</button>
+              <button type="button" onclick="adjustEmergency('health', 25000)" class="text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg cursor-pointer">+25,000</button>
+              <button type="button" onclick="adjustEmergency('health', -10000)" class="text-[11px] font-bold bg-rose-950 hover:bg-rose-900 text-rose-200 border border-rose-500/30 px-2.5 py-1 rounded-lg cursor-pointer">-10,000 သုံးစွဲ</button>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-obsidian/90 border border-amber-500/30 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs sm:text-sm font-extrabold text-amber-300">📦 ကုန်ပစ္စည်းဝယ်စရိတ် (Essential Goods)</span>
+              <span id="em-goods-pct" class="text-[11px] font-bold text-amber-200 num">0%</span>
+            </div>
+            <div id="em-goods-balance" class="text-lg font-extrabold text-white num">0 MMK</div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="text-slate-400 shrink-0">Target:</span>
+              <input id="em-goods-target" type="number" step="10000" min="0"
+                onchange="updateEmergencyTarget('goods', this.value)"
+                class="w-full bg-surfaceElev text-white border border-rim rounded-xl px-2.5 py-1 text-xs font-bold num" />
+            </div>
+            <div class="flex flex-wrap gap-1.5 num">
+              <button type="button" onclick="adjustEmergency('goods', 10000)" class="text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg cursor-pointer">+10,000</button>
+              <button type="button" onclick="adjustEmergency('goods', 25000)" class="text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg cursor-pointer">+25,000</button>
+              <button type="button" onclick="adjustEmergency('goods', -10000)" class="text-[11px] font-bold bg-rose-950 hover:bg-rose-900 text-rose-200 border border-rose-500/30 px-2.5 py-1 rounded-lg cursor-pointer">-10,000 သုံးစွဲ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Medical Checkup Month Planner -->
+      <div class="bg-surfaceElev rounded-2xl p-4 sm:p-5 border border-emerald-500/35 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/35 px-2.5 py-0.5 rounded-full">
+              🩺 Medical Checkup Planner (စုငွေထဲမှ ကျန်းမာရေးစစ်ဆေးမှု)
+            </span>
+            <h3 class="text-base sm:text-lg font-extrabold text-white mt-1">
+              အကြံပြုလများ: <span class="text-emerald-300">မတ် / ဧပြီ (Mar–Apr)</span> သို့မဟုတ် <span class="text-amber-300">အောက်တိုဘာ / နိုဝင်ဘာ (Oct–Nov)</span>
+            </h3>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+              • <strong>မတ် / ဧပြီ (Mar–Apr):</strong> နှစ်အစ စုငွေ အခြေခံရလာချိန်နှင့် မေ ၃ (ကိုကို့မွေးနေ့) / သင်္ဘောပြင်ဆင်မှု မတိုင်မီ ကျန်းမာရေးကြိုတင်စစ်ဆေးရန် သင့်တော်ပါသည်။<br>
+              • <strong>အောက်တိုဘာ / နိုဝင်ဘာ (Oct–Nov):</strong> နှစ်ကုန်ပိုင်းနှင့် ၂၀၂၈ သင်္ဘော/လက်ထပ်ပြင်ဆင်မှု မတိုင်မီ နှစ်စဉ် ကျန်းမာရေး ပြန်စစ်ဆေးရန် ကောင်းမွန်သောအချိန်ဖြစ်ပါသည်။
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" id="med-win-mar_apr" onclick="selectMedicalWindow('mar_apr')"
+              class="text-xs font-bold px-3 py-2 rounded-xl border transition cursor-pointer">
+              🌱 မတ် / ဧပြီ (Mar–Apr)
+            </button>
+            <button type="button" id="med-win-oct_nov" onclick="selectMedicalWindow('oct_nov')"
+              class="text-xs font-bold px-3 py-2 rounded-xl border transition cursor-pointer">
+              🍂 အောက်တိုဘာ / နိုဝင်ဘာ (Oct–Nov)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-3 rounded-xl bg-obsidian border border-rim">
+            <div class="text-[11px] font-bold text-slate-400">Checkup ပြုလုပ်မည့် လ</div>
+            <select id="medical-month-select" onchange="updateMedicalPlan()"
+              class="mt-1 w-full bg-surfaceElev text-white border border-rim rounded-xl px-2.5 py-1.5 text-xs font-bold">
+            </select>
+          </div>
+          <div class="p-3 rounded-xl bg-obsidian border border-rim">
+            <div class="text-[11px] font-bold text-slate-400">စုငွေထဲမှ ခွဲဝေထားသော ဘတ်ဂျက် (MMK)</div>
+            <input id="medical-budget-input" type="number" step="5000" min="0"
+              onchange="updateMedicalPlan()"
+              class="mt-1 w-full bg-surfaceElev text-emerald-300 border border-rim rounded-xl px-2.5 py-1.5 text-xs font-extrabold num" />
+          </div>
+          <div class="p-3 rounded-xl bg-obsidian border border-rim">
+            <div class="text-[11px] font-bold text-slate-400">မှတ်ချက် (ကိုကို &amp; မေ)</div>
+            <input id="medical-note-input" type="text" placeholder="e.g. Blood test, dental, ship medical..."
+              onchange="updateMedicalPlan()"
+              class="mt-1 w-full bg-surfaceElev text-slate-200 border border-rim rounded-xl px-2.5 py-1.5 text-xs" />
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-1">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-emerald-300">🩺 Medical Checkup Interactive Checklist</span>
+            <span id="medical-checklist-badge" class="text-emerald-200 num">0/0</span>
+          </div>
+          <div id="medical-checklist-items" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- 3. Self-Penalty Checklist & Log -->
+      <div class="bg-surfaceElev rounded-2xl p-4 sm:p-5 border border-rose-500/35 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold bg-rose-500/20 text-rose-200 border border-rose-400/35 px-2.5 py-0.5 rounded-full">
+              ⚖️ Self-Penalty Checklist (Plan တစ်ရက် ပျက်သွားရင် ကိုယ့်ကိုယ်ကိုယ် ပေးရမယ့် အပြစ်)
+            </span>
+            <h3 class="text-base sm:text-lg font-extrabold text-white mt-1">
+              ကိုကိုနဲ့ မေ Plan တစ်ရက်ပျက်လျှင် ကိုယ်တိုင်ပေးရမည့် အပြစ်စည်းမျဉ်းများ
+            </h3>
+            <p class="text-xs text-slate-400">
+              အပြစ်စည်းမျဉ်းများကို Interactive Checklist ဖြင့် အမှန်ခြစ်နိုင်သလို ကိုယ်ပိုင်အပြစ်စည်းမျဉ်းသစ် ထည့်ခြင်းနှင့် ဖြစ်ပွားသည့်နေ့စွဲ/အကြောင်းရင်း မှတ်တမ်းတင်ခြင်းလည်း ပြုလုပ်နိုင်ပါသည်။
+            </p>
+          </div>
+          <div id="penalty-count-badge" class="text-xs font-extrabold bg-rose-500/15 text-rose-200 border border-rose-400/30 px-3 py-1.5 rounded-xl num shrink-0">
+            Logged: 0
+          </div>
+        </div>
+
+        <div id="penalty-rules-checklist" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+
+        <form onsubmit="addCustomPenaltyRule(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-1">
+          <input id="custom-penalty-rule-input" type="text" required
+            placeholder="ကိုယ်ပိုင် အပြစ်စည်းမျဉ်းသစ် ထည့်ရန် (ဥပမာ - စုငွေ +2,000 MMK ထပ်ထည့်မည်)..."
+            class="sm:col-span-9 text-xs bg-obsidian text-slate-100 border border-rim rounded-xl px-3 py-2" />
+          <button type="submit"
+            class="sm:col-span-3 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">
+            + အပြစ်စည်းမျဉ်း ထည့်မည်
+          </button>
+        </form>
+
+        <form onsubmit="addPenaltyLog(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-2 border-t border-rim/70">
+          <input id="penalty-date" type="date" min="2027-01-01" max="2027-12-31"
+            class="sm:col-span-2 text-xs bg-obsidian text-slate-100 border border-rim rounded-xl px-3 py-2 num" />
+          <select id="penalty-person"
+            class="sm:col-span-2 text-xs font-bold bg-obsidian text-slate-100 border border-rim rounded-xl px-3 py-2">
+            <option value="ကိုကို">⚓ ကိုကို</option>
+            <option value="မေ">🌸 မေ</option>
+          </select>
+          <select id="penalty-rule-select"
+            class="sm:col-span-3 text-xs bg-obsidian text-slate-100 border border-rim rounded-xl px-3 py-2">
+          </select>
+          <input id="penalty-reason" type="text" required placeholder="ပျက်ကွက်ခဲ့သည့် အကြောင်းရင်း..."
+            class="sm:col-span-3 text-xs bg-obsidian text-slate-100 border border-rim rounded-xl px-3 py-2" />
+          <button type="submit"
+            class="sm:col-span-2 bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">
+            + မှတ်တမ်းတင်မည်
+          </button>
+        </form>
+
+        <div id="penalty-log-list" class="space-y-1.5"></div>
+      </div>
+
+      <!-- 4. အပို ကုန်ကျစရိတ် သက်သက် -->
+      <div class="bg-surfaceElev rounded-2xl p-4 sm:p-5 border border-amber-500/30 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-amber-300">
+              🧾 အပို ကုန်ကျစရိတ် သက်သက် မှတ်တမ်း (Extra Expenses Log)
+            </h3>
+            <p class="text-xs text-slate-400">
+              ပုံမှန်စုငွေနှင့် ကြိုပို့မှလွဲပြီး ထွက်လာသော အပိုကုန်ကျစရိတ်များကို သီးခြားစာရင်းသွင်း မှတ်သားရန်။
+            </p>
+          </div>
+          <div id="extra-expenses-total" class="text-sm font-extrabold text-amber-200 bg-amber-500/15 border border-amber-400/35 px-3.5 py-1.5 rounded-xl num shrink-0">
+            Total Extra: 0 MMK
+          </div>
+        </div>
+
+        <form onsubmit="addExtraExpense(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+          <input id="extra-exp-date" type="date" min="2027-01-01" max="2027-12-31"
+            class="sm:col-span-2 text-xs bg-obsidian text-slate-100 border border-rim rounded-xl px-3 py-2 num" />
+          <select id="extra-exp-person"
+            class="sm:col-span-2 text-xs font-bold bg-obsidian text-slate-100 border border-rim rounded-xl px-3 py-2">
+            <option value="ကိုကို">⚓ ကိုကို</option>
+            <option value="မေ">🌸 မေ</option>
+            <option value="နှစ်ယောက်လုံး">🤝 နှစ်ယောက်လုံး</option>
+          </select>
+          <select id="extra-exp-cat"
+            class="sm:col-span-2 text-xs bg-obsidian text-slate-100 border border-rim rounded-xl px-3 py-2">
+            <option value="အပိုစရိတ်">အပိုစရိတ်</option>
+            <option value="မွေးနေ့ / Anniversary">မွေးနေ့ / Anniversary</option>
+            <option value="ဆေးဝယ် / ကျန်းမာရေး">ဆေးဝယ် / ကျန်းမာရေး</option>
+            <option value="စာရွက်စာတမ်း / သင်္ဘော">စာရွက်စာတမ်း / သင်္ဘော</option>
+          </select>
+          <input id="extra-exp-amount" type="number" step="100" min="100" required placeholder="ငွေပမာဏ (MMK)"
+            class="sm:col-span-2 text-xs bg-obsidian text-slate-100 border border-rim rounded-xl px-3 py-2 num" />
+          <input id="extra-exp-note" type="text" required placeholder="အကြောင်းအရာ..."
+            class="sm:col-span-2 text-xs bg-obsidian text-slate-100 border border-rim rounded-xl px-3 py-2" />
+          <button type="submit"
+            class="sm:col-span-2 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-2 rounded-xl transition cursor-pointer">
+            + ထည့်မည်
+          </button>
+        </form>
+
+        <div id="extra-expenses-list" class="space-y-1.5"></div>
+      </div>
+
+      <!-- 5. 2027–2029 Roadmap & Viber/Messenger Summary -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div class="bg-surfaceElev rounded-2xl p-4 border border-indigo-500/30 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-indigo-300 bg-indigo-500/15 px-2.5 py-0.5 rounded-full num">YEAR 1 • 2027</span>
+            <span class="text-[11px] font-bold text-slate-400 num">ကိုကို 28 / မေ 25</span>
+          </div>
+          <h3 class="text-sm font-extrabold text-white">အခြေခံ စည်းကမ်း &amp; ငွေစုအလေ့အကျင့်</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            နေ့စဉ် 06:00 AM ထ၊ Bath/Meals/Rest၊ ရေ ၈ ခွက်၊ 09:15 PM ဂိမ်းပိတ်၊ 10:30 PM အိပ်စည်းကမ်းနှင့် ကိုကို-မေ အချိန်ညှိထားသော 24h Routine ကို ထိန်းမည်။ ကိုကို သင်္ဘောမတက်ခင် အနည်းဆုံး ၁,၅၀၀+ ကျပ် (သင်္ဘောပေါ်ရောက်ရင် တိုးမြှင့်စုငွေ) နှင့် မေ့လစဉ် ကြိုဖယ်စု/နေ့စဉ်စုငွေ စတင်မည်။
+          </p>
+        </div>
+
+        <div class="bg-surfaceElev rounded-2xl p-4 border border-emerald-500/30 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-full num">YEAR 2 • 2028</span>
+            <span class="text-[11px] font-bold text-slate-400 num">ကိုကို 29 / မေ 26</span>
+          </div>
+          <h3 class="text-sm font-extrabold text-white">သင်္ဘောဝင်ငွေ &amp; ကိုရီးယားစာ / ယုံကြည်မှု</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            ကိုကို သင်္ဘောလိုက်ခွင့်ရချိန်တွင် ဝင်ငွေအများစုကို မင်္ဂလာရန်ပုံငွေအဖြစ် တိုးမြှင့်စုဆောင်းမည်။ မေ့ ကိုရီးယားစာ လေ့လာမှု၊ ရုံး/Training အချိန်များနှင့်အတူ ကိုကိုနဲ့ မေတို့ အချင်းချင်း အချိန်ညှိပြီး ယုံကြည်မှုကို ခိုင်မာစေမည်။
+          </p>
+        </div>
+
+        <div class="bg-surfaceElev rounded-2xl p-4 border border-amber-500/35 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-amber-300 bg-amber-500/15 px-2.5 py-0.5 rounded-full num">YEAR 3 • 2029</span>
+            <span class="text-[11px] font-bold text-slate-400 num">ကိုကို 30 / မေ 27</span>
+          </div>
+          <h3 class="text-sm font-extrabold text-white">မင်္ဂလာ အဆင်သင့်ဖြစ်ရေး &amp; လက်ထပ်ခြင်း</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            ၃ နှစ်စာ စုငွေစာရင်း အတည်ပြုခြင်း၊ နှစ်ဖက်မိဘ ညှိနှိုင်းခြင်း၊ ကျန်းမာရေးစစ်ဆေးခြင်းနှင့် လက်ထပ်အစီအစဉ်ကို ပြည့်စုံစွာ စီစဉ်ပြီး ကိုကိုနဲ့ မေတို့ ဘဝသစ်ကို အတူတူ စတင်မည်။
+          </p>
+        </div>
+      </div>
+
+      <!-- Roadmap Interactive Checklists -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="bg-surfaceElev rounded-2xl p-4 border border-indigo-500/25 space-y-3">
+          <div class="flex items-center justify-between border-b border-rim pb-2">
+            <div>
+              <div class="text-sm font-extrabold text-indigo-300">⚓ ကိုကို့ Roadmap Checklist (28→30)</div>
+              <div class="text-[11px] text-slate-400">Born 3.5.1999 • Ship prep, pre/onboard savings &amp; discipline</div>
+            </div>
+            <span id="badge-list-koko" class="text-xs font-extrabold bg-indigo-500/20 text-indigo-200 px-2 py-0.5 rounded-lg num">0/0</span>
+          </div>
+          <div id="checklist-items-koko" class="space-y-2"></div>
+        </div>
+
+        <div class="bg-surfaceElev rounded-2xl p-4 border border-rose-500/25 space-y-3">
+          <div class="flex items-center justify-between border-b border-rim pb-2">
+            <div>
+              <div class="text-sm font-extrabold text-rose-300">🌸 မေ့ Roadmap Checklist (25→27)</div>
+              <div class="text-[11px] text-slate-400">Born 1.8.2002 • 400k salary, 100k pre-save, Korean study &amp; routine</div>
+            </div>
+            <span id="badge-list-may" class="text-xs font-extrabold bg-rose-500/20 text-rose-200 px-2 py-0.5 rounded-lg num">0/0</span>
+          </div>
+          <div id="checklist-items-may" class="space-y-2"></div>
+        </div>
+
+        <div class="bg-surfaceElev rounded-2xl p-4 border border-amber-500/25 space-y-3">
+          <div class="flex items-center justify-between border-b border-rim pb-2">
+            <div>
+              <div class="text-sm font-extrabold text-amber-300">💍 လက်ထပ်ပြင်ဆင်မှု Checklist (2027–2029)</div>
+              <div class="text-[11px] text-slate-400">ကိုကို &amp; မေ Shared goals, family &amp; wedding</div>
+            </div>
+            <span id="badge-list-marriage" class="text-xs font-extrabold bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-lg num">0/0</span>
+          </div>
+          <div id="checklist-items-marriage" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Viber / Messenger Preview Card -->
+      <div class="bg-gradient-to-br from-[#1f1629] via-surfaceElev to-[#1b1926] rounded-2xl p-4 sm:p-5 border border-rose-500/35 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold bg-rose-500/20 text-rose-200 border border-rose-400/30 px-2.5 py-0.5 rounded-full">
+              💌 Viber / Messenger Summary Preview
+            </span>
+            <h3 class="text-base font-extrabold text-white mt-1">
+              မေ့ဆီ တိုက်ရိုက် Copy ကူးပို့ရန် စာသား
+            </h3>
+          </div>
+          <button type="button" onclick="copyViberMessengerSummary()"
+            class="bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-md transition shrink-0 cursor-pointer">
+            📋 Copy for Viber / Messenger
+          </button>
+        </div>
+        <pre id="viber-summary-preview"
+          class="bg-obsidian/90 border border-rim rounded-xl p-3.5 text-xs text-slate-200 whitespace-pre-wrap leading-relaxed max-h-60 overflow-y-auto num"></pre>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'better_us_better_me_2027_rocksolid_v6';
+
+    const MONTHS_2027 = [
+      { idx: 0, en: 'Jan', mm: 'ဇန်နဝါရီ', days: 31 },
+      { idx: 1, en: 'Feb', mm: 'ဖေဖော်ဝါရီ', days: 28 },
+      { idx: 2, en: 'Mar', mm: 'မတ်', days: 31 },
+      { idx: 3, en: 'Apr', mm: 'ဧပြီ', days: 30 },
+      { idx: 4, en: 'May', mm: 'မေ', days: 31 },
+      { idx: 5, en: 'Jun', mm: 'ဇွန်', days: 30 },
+      { idx: 6, en: 'Jul', mm: 'ဇူလိုင်', days: 31 },
+      { idx: 7, en: 'Aug', mm: 'ဩဂုတ်', days: 31 },
+      { idx: 8, en: 'Sep', mm: 'စက်တင်ဘာ', days: 30 },
+      { idx: 9, en: 'Oct', mm: 'အောက်တိုဘာ', days: 31 },
+      { idx: 10, en: 'Nov', mm: 'နိုဝင်ဘာ', days: 30 },
+      { idx: 11, en: 'Dec', mm: 'ဒီဇင်ဘာ', days: 31 }
+    ];
+
+    const DOW_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const DOW_MM = ['တနင်္ဂနွေ', 'တနင်္လာ', 'အင်္ဂါ', 'ဗုဒ္ဓဟူး', 'ကြာသပတေး', 'သောကြာ', 'စနေ'];
+
+    const WATER_SLOTS = [
+      { id: 'g1', time: '06:00 AM', label: 'နိုးထချိန်' },
+      { id: 'g2', time: '07:30 AM', label: 'မနက်စာပြီး' },
+      { id: 'g3', time: '09:30 AM', label: 'စာလုပ်/ရုံး' },
+      { id: 'g4', time: '11:30 AM', label: 'နေ့လယ်မတိုင်မီ' },
+      { id: 'g5', time: '01:30 PM', label: 'နေ့လယ်စာပြီး' },
+      { id: 'g6', time: '04:00 PM', label: 'ရုံးဆင်း/ညနေ' },
+      { id: 'g7', time: '07:00 PM', label: 'ညစာပြီး' },
+      { id: 'g8', time: '09:15 PM', label: 'ဂိမ်းပိတ်ချိန်' }
+    ];
+
+    const KOKO_SCHEDULE_TEMPLATES = {
+      weekday: [
+        { id: 'k_night_sleep', time: '00:00–06:00 AM', title: 'ကိုကို Overnight Rest & Sleep', detail: 'အိပ်ချိန်ပြည့်ဝစေရန် အနားယူမည် (ည ၁ နာရီကျော် မအိပ်ရ စည်းကမ်း)။' },
+        { id: 'k_wake_water', time: '06:00–06:15 AM', title: 'ကိုကို အိပ်ရာထ & ရေ ၁ ခွက်သောက်', detail: '06:00 AM တိတိ ထပြီး ရေသောက်မည် (မေ မနက်ထပြင်ဆင်ချိန်နဲ့ အချိန်ညှိထားသည်)။' },
+        { id: 'k_cardio', time: '06:15–07:15 AM', title: 'ကိုကို Cardio & ကိုယ်လက်လှုပ်ရှားမှု', detail: 'သင်္ဘောပေါ် ခံနိုင်ရည်ရှိစေရန် ၁ နာရီ Cardio/လေ့ကျင့်ခန်းလုပ်မည်။' },
+        { id: 'k_bath_bfast', time: '07:15–08:30 AM', title: 'ကိုကို ရေချိုး၊ မနက်စာ & စုငွေခွဲဝေမှု', detail: 'ရေချိုး၊ မနက်စာစားပြီး မုန့်ဖိုး ၃,၀၀၀ မှ ကြိုပို့ ၁,၀၀၀ ဖယ်၍ စုငွေ (≥ ၁,၅၀၀) ခွဲထားမည်။' },
+        { id: 'k_study', time: '08:30–10:30 AM', title: 'ကိုကို Maritime English & သင်္ဘောစာ (မေ ရုံးစဝင်ချိန်)', detail: 'မေ ရုံးသွား/ရုံးဝင် (09:00 AM) ချိန်တွင် ကိုကို ၂ နာရီ သင်္ဘောစာနှင့် Maritime English လေ့လာမည်။' },
+        { id: 'k_agent', time: '10:30 AM–12:00 PM', title: 'ကိုကို Ship Vacancy / Agent / CDC / Documents စစ်ဆေးမှု', detail: 'Agent များနှင့် ဆက်သွယ်ခြင်း၊ Vacancy မေးခြင်း၊ စာရွက်စာတမ်း စစ်ဆေးခြင်း။' },
+        { id: 'k_lunch_rest', time: '12:00–01:30 PM', title: 'ကိုကို နေ့လယ်စာ & Midday Rest / Nap', detail: 'နေ့လယ်စာစား၊ ရေသောက်ပြီး အနည်းငယ် နားယူအားဖြည့်မည်။' },
+        { id: 'k_skill_prep', time: '01:30–03:45 PM', title: 'ကိုကို Skill / စာဖတ် / သင်္ဘောပြင်ဆင်မှု', detail: 'မေ ရုံးလုပ်ငန်းချိန်အတွင်း ကိုကို စာဖတ်၊ Skill လေ့ကျင့်ပြီး 03:45 PM ကြိုရန် ပြင်ဆင်မည်။' },
+        { id: 'k_pickup_together', time: '03:45–06:00 PM', title: 'မေ့ကို ရုံးဆင်း (04:00 PM) ကြိုပို့ (03:45 PM) & အတူရှိချိန်', detail: '03:45 PM ထွက်၍ မေ့ကို သွားကြိုပို့မည် (ကြိုပို့ ၁,၀၀၀)؛ မေ ရုံးဆင်းပြီးချိန် ကိုကိုနဲ့ မေ အတူတူ အေးဆေးအချိန်ပေးမည်။' },
+        { id: 'k_dinner_bath', time: '06:00–07:00 PM', title: 'ကိုကို ညစာ၊ ရေချိုး & အနားယူချိန် (မေ ကိုရီးယားစာချိန်နှင့် ညှိ)', detail: 'မေ ကိုရီးယားစာလေ့လာ/နားချိန်နှင့် အချိန်ညှိပြီး ကိုကို ညစာစား၊ ရေချိုး၊ ခဏအနားယူမည်။' },
+        { id: 'k_sync_chat', time: '07:00–08:30 PM', title: 'ကိုကို & မေ Synced Couple Time / စကားပြော & အပန်းဖြေချိန်', detail: 'နှစ်ယောက်လုံး အားသည့်အချိန် ညှိထားသော Couple Time / အတူတူ စကားပြော/အပန်းဖြေမည် (လက်ဖက်ရည်ဆိုင် max 2/wk)။' },
+        { id: 'k_cutoff', time: '08:30–09:15 PM', title: '🛑 ကိုကို Wind-Down & STRICT GAME CUTOFF (09:15 PM)', detail: '09:15 PM ထိုးတာနဲ့ ဂိမ်းပွဲ ထပ်မစတော့ပါ၊ ယနေ့ စုငွေနှင့် Checklist မှတ်တမ်းတင်မည်။' },
+        { id: 'k_pre_sleep', time: '09:15–10:30 PM', title: 'ကိုကို Pre-Sleep Prep & Light Reading', detail: 'ဖုန်း/Screen လျှော့ချပြီး မနက်ဖြန်အတွက် ပြင်ဆင်ကာ 10:30 PM အိပ်ရန် အဆင်သင့်လုပ်မည်။' },
+        { id: 'k_sleep', time: '10:30 PM–12:00 AM', title: '😴 ကိုကို STRICT SLEEP TIME (10:30 PM)', detail: '10:30 PM တိတိ အိပ်ရာဝင်မည် (ည ၁ နာရီကျော် လုံးဝမအိပ်ရ)။' }
+      ],
+      weekend: [
+        { id: 'k_night_sleep', time: '00:00–06:00 AM', title: 'ကိုကို Overnight Rest & Sleep', detail: 'စနေနေ့ မနက် 06:00 AM ထရန် အိပ်ရေးဝအောင် အနားယူမည်။' },
+        { id: 'k_wake_cardio', time: '06:00–07:30 AM', title: 'ကိုကို အိပ်ရာထ၊ ရေသောက် & Weekend Cardio', detail: '06:00 AM ထ၊ ရေသောက်ပြီး Cardio/ကိုယ်လက်လှုပ်ရှားမှု လုပ်မည်။' },
+        { id: 'k_bath_bfast', time: '07:30–09:00 AM', title: 'ကိုကို ရေချိုး၊ မနက်စာ & အနားယူချိန်', detail: 'ရေချိုး၊ မနက်စာစားပြီး မေ နိုးထ/ပြင်ဆင်ချိန်နှင့် ညှိမည်။' },
+        { id: 'k_study_solo', time: '09:00–11:00 AM', title: 'ကိုကို Maritime English & Agent/Doc Check (မေ ကိုရီးယားစာချိန်)', detail: 'မေ ကိုရီးယားစာ လေ့လာချိန်တွင် ကိုကို သင်္ဘောစာနှင့် စာရွက်စာတမ်း စစ်ဆေးမည်။' },
+        { id: 'k_lunch_rest', time: '11:00 AM–01:30 PM', title: 'ကိုကို နေ့လယ်စာ & Midday Rest', detail: 'နေ့လယ်စာစားပြီး ခဏအနားယူမည်။' },
+        { id: 'k_sat_together', time: '01:30–06:00 PM', title: 'ကိုကို & မေ Synced Saturday Together Time', detail: 'မေလည်း အားသည့်အချိန် ညှိထားသော နှစ်ယောက်အတူ အချိန်ပေးချိန်/အပြင်ထွက်/အနားယူချိန်။' },
+        { id: 'k_dinner_bath', time: '06:00–07:00 PM', title: 'ကိုကို ညစာ၊ ရေချိုး & အနားယူချိန်', detail: 'ညစာစား၊ ရေချိုးပြီး ညပိုင်းအတွက် အဆင်သင့်ပြင်မည်။' },
+        { id: 'k_sat_evening', time: '07:00–09:15 PM', title: 'ကိုကို Evening Relax & 🛑 STRICT GAME CUTOFF (09:15 PM)', detail: '09:15 PM ဂိမ်းပိတ်မည်؛ စုငွေ မှတ်တမ်းတင်မည်။' },
+        { id: 'k_sleep', time: '09:15 PM–12:00 AM', title: '😴 ကိုကို Pre-Sleep & STRICT SLEEP (10:30 PM)', detail: '10:30 PM တိတိ အိပ်ရာဝင်မည်။' }
+      ],
+      last_sat: [
+        { id: 'k_night_sleep', time: '00:00–06:00 AM', title: 'ကိုကို Overnight Rest & Sleep', detail: 'အိပ်ရေးဝအောင် အနားယူမည်။' },
+        { id: 'k_wake_cardio', time: '06:00–07:30 AM', title: 'ကိုကို အိပ်ရာထ၊ ရေသောက် & Cardio', detail: '06:00 AM ထ၊ ရေသောက်ပြီး Cardio လုပ်မည်။' },
+        { id: 'k_bath_bfast', time: '07:30–09:00 AM', title: 'ကိုကို ရေချိုး & မနက်စာ', detail: 'ရေချိုး၊ မနက်စာစားမည်။' },
+        { id: 'k_morning_prep', time: '09:00–12:00 PM', title: 'ကိုကို သင်္ဘောပြင်ဆင်မှု & နေ့လယ်စာစားချိန်', detail: 'မေ Training မတိုင်မီ ကိုကို စာဖတ်/ပြင်ဆင်မှုနှင့် နေ့လယ်စာစားမည်။' },
+        { id: 'k_training_window', time: '12:00–03:00 PM', title: 'ကိုကို Solo Prep / Nap (မေ Training 12:00–03:00 PM ချိန်)', detail: 'မေ Training တက်နေချိန် ကိုကို စာဖတ်၊ အနားယူပြီး 03:00 PM ကြိုရန် ပြင်ဆင်မည်။' },
+        { id: 'k_pickup_sync', time: '03:00–06:00 PM', title: 'မေ့ကို Training ပြီးချိန် 03:00 PM ကြို & Synced Together Time', detail: '03:00 PM တိတိ သွားကြိုပြီး မေ Training ပြီးချိန် နှစ်ယောက်အတူ အချိန်ပေးမည်။' },
+        { id: 'k_dinner_bath', time: '06:00–07:00 PM', title: 'ကိုကို ညစာ၊ ရေချိုး & အနားယူချိန်', detail: 'ညစာစား၊ ရေချိုးပြီး ခဏအနားယူမည်။' },
+        { id: 'k_cutoff_sleep', time: '07:00 PM–12:00 AM', title: '🛑 09:15 PM ဂိမ်းပိတ် & 😴 10:30 PM အိပ်ရာဝင်', detail: '09:15 PM ဂိမ်းပိတ်ပြီး 10:30 PM တိတိ အိပ်ရာဝင်မည်။' }
+      ],
+      sunday: [
+        { id: 'k_night_sleep', time: '00:00–06:00 AM', title: 'ကိုကို Overnight Rest & Sleep', detail: 'အိပ်ရေးဝအောင် အနားယူမည်။' },
+        { id: 'k_wake_bfast', time: '06:00–08:30 AM', title: 'ကိုကို အိပ်ရာထ၊ ရေသောက်၊ Cardio & မနက်စာ', detail: 'တနင်္ဂနွေ မနက်ပိုင်း ကျန်းမာရေးနှင့် မနက်စာ ပြင်ဆင်မည်။' },
+        { id: 'k_bath_rest', time: '08:30 AM–01:30 PM', title: 'ကိုကို ရေချိုး၊ နေ့လယ်စာ & အနားယူချိန်', detail: 'ရေချိုး၊ နေ့လယ်စာစားပြီး တစ်ပတ်တာ အပန်းဖြေနားယူမည်။' },
+        { id: 'k_sync_together', time: '01:30–05:00 PM', title: 'ကိုကို & မေ Synced Sunday Together Time', detail: 'မေလည်း အားသည့်အချိန် ကိုကိုနဲ့ မေ အတူတူ စကားပြော/အနားယူ/အချိန်ပေးမည်။' },
+        { id: 'k_weekly_reset', time: '05:00–06:00 PM', title: '🔄 ကိုကို & မေ Synced Sunday Weekly Reset', detail: 'တစ်ပတ်စာ စုငွေ၊ အရေးပေါ်ရန်ပုံငွေ၊ Medical၊ Self-Penalty နှင့် အပိုကုန်ကျစရိတ် အတူစစ်ဆေးမည်။' },
+        { id: 'k_dinner_bath', time: '06:00–07:30 PM', title: 'ကိုကို ညစာ & ရေချိုးချိန်', detail: 'ညစာစား၊ ရေချိုးပြီး တနင်္လာနေ့အတွက် ပြင်ဆင်မည်။' },
+        { id: 'k_cutoff_sleep', time: '07:30 PM–12:00 AM', title: '🛑 09:15 PM ဂိမ်းပိတ် & 😴 10:30 PM အိပ်ရာဝင်', detail: '09:15 PM ဂိမ်းပိတ်ပြီး 10:30 PM တိတိ အိပ်ရာဝင်မည်။' }
+      ]
+    };
+
+    const MAY_SCHEDULE_TEMPLATES = {
+      weekday: [
+        { id: 'm_night_sleep', time: '00:00–06:30 AM', title: 'မေ Overnight Rest & Sleep', detail: 'အိပ်ရေးဝအောင် အနားယူမည် (ည ၁ နာရီကျော် မအိပ်ရ စည်းကမ်း)။' },
+        { id: 'm_wake_bath', time: '06:30–07:45 AM', title: 'မေ အိပ်ရာထ၊ ရေသောက် & ရေချိုးချိန်', detail: 'ထပြီး ရေသောက်၊ ရေချိုး၍ ရုံးသွားရန် ပြင်ဆင်မည်။' },
+        { id: 'm_bfast_commute', time: '07:45–09:00 AM', title: 'မေ မနက်စာ & ရုံးသွားချိန်', detail: 'မနက်စာစားပြီး 09:00 AM ရုံးဝင်ရန် သွားမည်။' },
+        { id: 'm_office_am', time: '09:00 AM–12:00 PM', title: 'မေ ရုံးလုပ်ငန်း (Morning Session)', detail: 'လစာ ၄၀၀,၀၀၀ ရည်မှန်းချက်ဖြင့် မနက်ပိုင်း ရုံးအလုပ်လုပ်မည်။' },
+        { id: 'm_lunch_rest', time: '12:00–01:30 PM', title: 'မေ နေ့လယ်စာ & Midday Rest', detail: 'နေ့လယ်စာစား၊ ရေသောက်ပြီး ခဏအနားယူမည်။' },
+        { id: 'm_office_pm', time: '01:30–04:00 PM', title: 'မေ ရုံးလုပ်ငန်း (Afternoon Session)', detail: '04:00 PM ရုံးဆင်းချိန်အထိ ရုံးလုပ်ငန်း ဆက်လုပ်မည်။' },
+        { id: 'm_pickup_together', time: '04:00–06:00 PM', title: 'ကိုကို ကြိုပို့ (03:45 PM ထွက်) & မေ-ကိုကို အတူရှိချိန်', detail: 'မေ ရုံးဆင်းပြီးချိန် ကိုကိုနဲ့အတူ ပြန်လာပြီး နှစ်ယောက်အတူ အချိန်ပေး/အနားယူမည်။' },
+        { id: 'm_korean_study', time: '06:00–07:00 PM', title: '🇰🇷 မေ ကိုရီးယားစာ လေ့လာချိန် (ကိုကို ညစာ/ရေချိုးချိန်နှင့် ညှိ)', detail: 'ကိုကို ညစာ/ရေချိုးချိန်တွင် မေ ကိုရီးယားစကား ၁ နာရီ အာရုံစိုက် လေ့လာမည်။' },
+        { id: 'm_sync_chat_save', time: '07:00–08:30 PM', title: 'မေ ညစာ/စုငွေ (၁၀၀k ကြိုဖယ်စု/နေ့စဉ်) & ကိုကိုနဲ့ Synced Time', detail: 'ညစာစား၊ စုငွေမှတ်တမ်းတင်ပြီး ကိုကိုနဲ့အတူ စကားပြော/အပန်းဖြေမည်။' },
+        { id: 'm_cutoff', time: '08:30–09:15 PM', title: '🛑 မေ Wind-Down & STRICT GAME CUTOFF (09:15 PM)', detail: '09:15 PM ထိုးတာနဲ့ ဂိမ်း/ဖုန်းအပန်းဖြေမှု ရပ်နားမည်။' },
+        { id: 'm_pre_sleep', time: '09:15–10:30 PM', title: 'မေ Pre-Sleep Prep & Rest', detail: 'အိပ်ရာဝင်ရန် ပြင်ဆင်ပြီး 10:30 PM အိပ်ရန် နားယူမည်။' },
+        { id: 'm_sleep', time: '10:30 PM–12:00 AM', title: '😴 မေ STRICT SLEEP TIME (10:30 PM)', detail: '10:30 PM တိတိ အိပ်ရာဝင်မည် (ည ၁ နာရီကျော် လုံးဝမအိပ်ရ)။' }
+      ],
+      weekend: [
+        { id: 'm_night_sleep', time: '00:00–07:00 AM', title: 'မေ Overnight Rest & Sleep', detail: 'စနေနေ့ မနက် 07:00 AM ထိ အိပ်ရေးဝအောင် နားယူမည်။' },
+        { id: 'm_wake_bath_bfast', time: '07:00–09:00 AM', title: 'မေ အိပ်ရာထ၊ ရေသောက်၊ ရေချိုး & မနက်စာ', detail: 'အေးဆေး အိပ်ရာထ၊ ရေချိုးပြီး မနက်စာစားမည်။' },
+        { id: 'm_korean_study', time: '09:00–11:00 AM', title: '🇰🇷 မေ ကိုရီးယားစာ လေ့လာချိန် (ကိုကို စာလုပ်ချိန်နှင့် ညှိ)', detail: 'ကိုကို သင်္ဘောစာလုပ်ချိန်တွင် မေ ကိုရီးယားစာ လေ့ကျင့်မည်။' },
+        { id: 'm_lunch_rest', time: '11:00 AM–01:30 PM', title: 'မေ နေ့လယ်စာ & Midday Rest', detail: 'နေ့လယ်စာစားပြီး အနားယူမည်။' },
+        { id: 'm_sat_together', time: '01:30–06:00 PM', title: 'မေ & ကိုကို Synced Saturday Together Time', detail: 'ကိုကိုလည်း အားသည့်အချိန် ညှိထားသော နှစ်ယောက်အတူ အချိန်ပေးချိန်/အနားယူချိန်။' },
+        { id: 'm_dinner_save', time: '06:00–08:30 PM', title: 'မေ ညစာ၊ စုငွေမှတ်တမ်း & ကိုကိုနဲ့ ညပိုင်းအချိန်', detail: 'ညစာစားပြီး နေ့စဉ်စုငွေ (Weekend 5,000) မှတ်တမ်းတင်မည်။' },
+        { id: 'm_cutoff_sleep', time: '08:30 PM–12:00 AM', title: '🛑 09:15 PM ဂိမ်းပိတ် & 😴 10:30 PM အိပ်ရာဝင်', detail: '09:15 PM ဂိမ်းပိတ်ပြီး 10:30 PM တိတိ အိပ်ရာဝင်မည်။' }
+      ],
+      last_sat: [
+        { id: 'm_night_sleep', time: '00:00–07:00 AM', title: 'မေ Overnight Rest & Sleep', detail: 'Training အတွက် အိပ်ရေးဝအောင် နားယူမည်။' },
+        { id: 'm_wake_prep', time: '07:00–10:30 AM', title: 'မေ အိပ်ရာထ၊ ရေသောက်၊ ရေချိုး & မနက်စာ', detail: 'ရေချိုး၊ မနက်စာစားပြီး Training အတွက် ပြင်ဆင်မည်။' },
+        { id: 'm_lunch_go', time: '10:30 AM–12:00 PM', title: 'မေ နေ့လယ်စာ & Training သွားချိန်', detail: 'နေ့လယ်စာစားပြီး 12:00 PM Training အတွက် သွားမည်။' },
+        { id: 'm_train', time: '12:00–03:00 PM', title: '🎓 မေ Last-Saturday Training (12:00 PM – 03:00 PM)', detail: 'လကုန် စနေနေ့ Training ၁၂:၀၀ မှ ၀၃:၀၀ ထိ တက်ရောက်မည် (ပြီးချိန် 03:00 PM ကိုကို လာကြိုမည်)။' },
+        { id: 'm_pickup_sync', time: '03:00–06:00 PM', title: '03:00 PM ကိုကို လာကြို & မေ-ကိုကို Synced Together Time', detail: 'Training ပြီးချိန် ကိုကိုနဲ့အတူ ပြန်ပြီး အေးဆေး အနားယူ/အတူရှိမည်။' },
+        { id: 'm_korean_dinner', time: '06:00–08:30 PM', title: '🇰🇷 မေ ကိုရီးယားစာ & ညစာ/စုငွေ', detail: 'ကိုရီးယားစာ လေ့လာပြီး ညစာစား/စုငွေ မှတ်တမ်းတင်မည်။' },
+        { id: 'm_cutoff_sleep', time: '08:30 PM–12:00 AM', title: '🛑 09:15 PM ဂိမ်းပိတ် & 😴 10:30 PM အိပ်ရာဝင်', detail: '09:15 PM ဂိမ်းပိတ်ပြီး 10:30 PM တိတိ အိပ်ရာဝင်မည်။' }
+      ],
+      sunday: [
+        { id: 'm_night_sleep', time: '00:00–07:00 AM', title: 'မေ Overnight Rest & Sleep', detail: 'အိပ်ရေးဝအောင် အနားယူမည်။' },
+        { id: 'm_wake_bfast_bath', time: '07:00–11:00 AM', title: 'မေ အိပ်ရာထ၊ ရေသောက်၊ ရေချိုး & မနက်စာ', detail: 'တနင်္ဂနွေ မနက်ပိုင်း ရေချိုး၊ မနက်စာစားပြီး အနားယူမည်။' },
+        { id: 'm_lunch_korean', time: '11:00 AM–01:30 PM', title: 'မေ နေ့လယ်စာ & 🇰🇷 ကိုရီးယားစာ Weekly Review', detail: 'နေ့လယ်စာစားပြီး တစ်ပတ်တာ ကိုရီးယားစာ ပြန်နွှေးမည်။' },
+        { id: 'm_sync_together', time: '01:30–05:00 PM', title: 'မေ & ကိုကို Synced Sunday Together Time', detail: 'ကိုကိုနဲ့ မေ အတူတူ စကားပြော/အနားယူ/အချိန်ပေးမည်။' },
+        { id: 'm_weekly_reset', time: '05:00–06:00 PM', title: '🔄 မေ & ကိုကို Synced Sunday Weekly Reset', detail: 'တစ်ပတ်စာ စုငွေ (၁၀၀k ကြိုဖယ်စု/နေ့စဉ်)၊ ရေ ၈ ခွက်၊ ကိုရီးယားစာ နှင့် အိပ်ချိန်စည်းကမ်း အတူစစ်မည်။' },
+        { id: 'm_dinner_rest', time: '06:00–08:30 PM', title: 'မေ ညစာ & အနားယူချိန်', detail: 'ညစာစားပြီး တနင်္လာနေ့အတွက် အေးဆေး အနားယူမည်။' },
+        { id: 'm_cutoff_sleep', time: '08:30 PM–12:00 AM', title: '🛑 09:15 PM ဂိမ်းပိတ် & 😴 10:30 PM အိပ်ရာဝင်', detail: '09:15 PM ဂိမ်းပိတ်ပြီး 10:30 PM တိတိ အိပ်ရာဝင်မည်။' }
+      ]
+    };
+
+    const DEFAULT_PENALTY_RULES = [
+      { id: 'pr1', text: 'Extra Savings Top-Up (+1,000 MMK): Plan ပျက်သည့်နေ့/နောက်နေ့တွင် စုငွေထဲ ထပ်ပေါင်းထည့်မည်။' },
+      { id: 'pr2', text: 'No Gaming / No Tea Shop (1 Day): 09:15 PM ဂိမ်းပိတ်/အိပ်ချိန် ပျက်လျှင် နောက် ၁ ရက် ဂိမ်း/လက်ဖက်ရည်ဆိုင် ရပ်နားမည်။' },
+      { id: 'pr3', text: 'Extra +30m Cardio / Korean / Study: စာ/ကိုရီးယားစာ/Cardio ပျက်လျှင် နောက်နေ့တွင် ၃၀ မိနစ် အပိုလေ့ကျင့်မည်။' },
+      { id: 'pr4', text: 'Honest Check-In & Reset: မညာဘဲ ကိုကိုနဲ့ မေ ပွင့်လင်းစွာ ဝန်ခံပြီး Plan ပြန်တည့်မတ်မည်။' }
+    ];
+
+    const MEDICAL_CHECKLIST_ITEMS = [
+      { id: 'mc1', text: 'ကိုကို & မေ နှစ်ယောက်လုံးအတွက် Medical Checkup ဘတ်ဂျက်ကို စုငွေထဲမှ ကြိုတင်ခွဲဝေထားပြီးဖြစ်ခြင်း။' },
+      { id: 'mc2', text: 'မတ် / ဧပြီ (Mar–Apr) သို့မဟုတ် အောက်တိုဘာ / နိုဝင်ဘာ (Oct–Nov) ထဲမှ သင့်တော်သည့်ရက် သတ်မှတ်ပြီးဖြစ်ခြင်း။' },
+      { id: 'mc3', text: 'ကိုကို့ သင်္ဘော Medical / Fitness & သွေးစစ်/အထွေထွေ ကျန်းမာရေးစစ်ဆေးမှု ပြီးစီးခြင်း။' },
+      { id: 'mc4', text: 'မေ့ ကျန်းမာရေးစစ်ဆေးမှု၊ အိပ်ရေးဝမှုနှင့် ကိုယ်ခံအား/သွေးအား မှတ်တမ်း စစ်ဆေးပြီးစီးခြင်း။' }
+    ];
+
+    const ROADMAP_CHECKLISTS = {
+      koko: [
+        { id: 'h1', text: 'ကိုကို (born 3.5.1999) သင်္ဘော Vacancy စောင့်စဉ် CDC, Passport, Medical & Certificates Ready ထားမည်၊ Agent များနှင့် အဆက်အသွယ် ထိန်းမည်။' },
+        { id: 'h2', text: 'သင်္ဘောမတက်ခင် Base Target အနည်းဆုံး ၁,၅၀၀+ ကျပ်/ရက် စုမည်؛ Agent ခေါ်၍ သင်္ဘောပေါ်ရောက်ရင် Onboard Target ပြောင်းပြီး တိုးမြှင့်စုမည်။' },
+        { id: 'h3', text: '06:00 AM ထ၊ Bath/Meals/Cardio၊ ရေ ၈ ခွက်၊ 09:15 PM ဂိမ်းပိတ်၊ 10:30 PM အိပ်စည်းကမ်းနှင့် Plan ပျက်ရင် ကိုယ့်ကိုယ်ကိုယ် အပြစ်ပေးစည်းကမ်းကို လိုက်နာမည်။' },
+        { id: 'h4', text: 'မေ အလုပ်/Training/ကိုရီးယားစာ ချိန်များနှင့် ညှိပြီး အတူရှိချိန်ကို သေချာညှိမည်؛ လက်ဖက်ရည်ဆိုင် max 2/wk နှင့် အပိုကုန်ကျစရိတ်များ သီးခြားမှတ်မည်။' }
+      ],
+      may: [
+        { id: 'f1', text: 'မေ (born 1.8.2002) လစာ ၄၀၀,၀၀၀ ထဲမှ လစဉ် ၁၀၀,၀၀၀ ကြိုဖယ်စုပြီး နေ့စဉ် စုငွေ (Weekday 3,000 / Weekend 5,000 +/- အတိုးအလျော့) မှတ်တမ်းတင်မည်။' },
+        { id: 'f2', text: 'ရုံးချိန် (09:00 AM–04:00 PM) နှင့် လကုန် စနေ Training (12:00 PM–03:00 PM) တို့တွင် ကိုကိုနှင့် အချိန်ညှိပြီး စိတ်အေးချမ်းစွာ တက်ရောက်မည်။' },
+        { id: 'f3', text: '🇰🇷 ကိုရီးယားစကား နေ့စဉ် လေ့လာပြီး Bath/Meals/Rest၊ ရေ ၈ ခွက်၊ 09:15 PM ဂိမ်းပိတ်၊ 10:30 PM အိပ်ရာဝင် (ည ၁ နာရီကျော် မအိပ်ရ) ထိန်းသိမ်းမည်။' }
+      ],
+      marriage: [
+        { id: 'm1', text: '2027 (ကိုကို 28 / မေ 25): 24h Synced Routine၊ Bath/Meals/Rest၊ Medical Checkup၊ အရေးပေါ်ရန်ပုံငွေ နှင့် 365-Day Savings Log ကို ခိုင်မာစွာ တည်ဆောက်မည်။' },
+        { id: 'm2', text: '2028 (ကိုကို 29 / မေ 26): ကိုကို့ သင်္ဘောဝင်ငွေနှင့် မေ့လစာဝင်ငွေ ပေါင်းစည်း၍ မင်္ဂလာရန်ပုံငွေ တိုးပွားစေပြီး ကိုရီးယားစာ/ယုံကြည်မှု ထိန်းမည်။' },
+        { id: 'm3', text: '2029 (ကိုကို 30 / မေ 27): နှစ်ဖက်မိဘ ညှိနှိုင်းမှု၊ ကျန်းမာရေးစစ်ဆေးမှုနှင့် လက်ထပ်ပွဲ အစီအစဉ်ကို ပြည့်စုံစွာ စီစဉ်လက်ထပ်မည်။' }
+      ]
+    };
+
+    function getSpecialDateInfo(monthIdx, dayOfMonth) {
+      const isKokoBday = monthIdx === 4 && dayOfMonth === 3; // May 3
+      const isMayBday = monthIdx === 7 && dayOfMonth === 1;  // Aug 1
+      const isAnniversary = dayOfMonth === 8;               // Every 8th
+
+      const badges = [];
+      let banner = null;
+
+      if (isKokoBday) {
+        badges.push({
+          text: '🎂 မေ ၃ • ကိုကို့မွေးနေ့',
+          cls: 'bg-amber-500/25 text-amber-200 border border-amber-400/50'
+        });
+        banner = {
+          cls: 'bg-gradient-to-r from-amber-950/65 via-surfaceElev to-amber-950/35 border-amber-400/50 text-amber-100',
+          title: '🎂 မေ ၃ (May 3, 2027) • ကိုကို့မွေးနေ့ Mark',
+          desc: 'ဒီနေ့က ကိုကို့ မွေးနေ့ဖြစ်ပါတယ်! ကျန်းမာရေး၊ သင်္ဘောခရီးလမ်း အောင်မြင်မှုနှင့် မေ့အတူ ပျော်ရွှင်သောဘဝအတွက် အထူးမှတ်တမ်းနေ့ပါ။'
+        };
+      }
+
+      if (isMayBday) {
+        badges.push({
+          text: '🌸 ဩဂုတ် ၁ • မေ့မွေးနေ့',
+          cls: 'bg-rose-500/25 text-rose-200 border border-rose-400/50'
+        });
+        banner = {
+          cls: 'bg-gradient-to-r from-rose-950/65 via-surfaceElev to-rose-950/35 border-rose-400/50 text-rose-100',
+          title: '🌸 ဩဂုတ် ၁ (Aug 1, 2027) • မေ့မွေးနေ့ Mark',
+          desc: 'ဒီနေ့က မေ့ မွေးနေ့ဖြစ်ပါတယ်! မေ့အတွက် ဂရုစိုက်မှု၊ ချစ်ခြင်းမေတ္တာနှင့် ကိုကိုနဲ့ မေတို့ အနာဂတ်အတွက် အထူးအမှတ်တရနေ့ပါ။'
+        };
+      }
+
+      if (isAnniversary) {
+        badges.push({
+          text: '💞 ၈ ရက် • Anniversary နေ့',
+          cls: 'bg-indigo-500/25 text-indigo-200 border border-indigo-400/50'
+        });
+        if (!banner) {
+          const mLabel = MONTHS_2027[monthIdx] ? MONTHS_2027[monthIdx].en : '2027';
+          banner = {
+            cls: 'bg-gradient-to-r from-indigo-950/65 via-surfaceElev to-rose-950/35 border-indigo-400/50 text-indigo-100',
+            title: `💞 ${mLabel} 8, 2027 • ကိုကို & မေ Anniversary နေ့ Mark`,
+            desc: 'လစဉ် ၈ ရက်နေ့တိုင်းက ကိုကိုနဲ့ မေတို့၏ Anniversary နေ့ဖြစ်ပါတယ်! စုငွေ၊ စည်းကမ်းနဲ့ အချင်းချင်း နားလည်မှုတွေကို အတူတူ ပြန်လည်အားဖြည့်ကြမယ်။'
+          };
+        }
+      }
+
+      return { isKokoBday, isMayBday, isAnniversary, badges, banner };
+    }
+
+    function getLastSaturdayDay(year, monthIdx) {
+      const lastDate = new Date(year, monthIdx + 1, 0);
+      const dayNum = lastDate.getDate();
+      const dow = lastDate.getDay();
+      const offset = dow >= 6 ? dow - 6 : dow + 1;
+      return dayNum - offset;
+    }
+
+    function computeKokoTargetForDay(dayId, shipConfig) {
+      const pre = Math.max(0, Number(shipConfig?.preShipTarget ?? 1500));
+      const onb = Math.max(0, Number(shipConfig?.onboardShipTarget ?? 10000));
+      const phase = shipConfig?.shipPhase || 'pre_ship';
+      const startDate = typeof shipConfig?.onboardStartDate === 'string' ? shipConfig.onboardStartDate : '';
+      const isOnboard = phase === 'onboard_ship' && (!startDate || dayId >= startDate);
+      return isOnboard ? onb : pre;
+    }
+
+    function buildDefaultState(shipConfig = null) {
+      const cfg = {
+        shipPhase: shipConfig?.shipPhase === 'onboard_ship' ? 'onboard_ship' : 'pre_ship',
+        preShipTarget: Math.max(500, Number(shipConfig?.preShipTarget || 1500)),
+        onboardShipTarget: Math.max(1500, Number(shipConfig?.onboardShipTarget || 10000)),
+        onboardStartDate: typeof shipConfig?.onboardStartDate === 'string' ? shipConfig.onboardStartDate : ''
+      };
+
+      const days = {};
+      let dayCounter = 1;
+
+      for (const m of MONTHS_2027) {
+        const lastSatDay = getLastSaturdayDay(2027, m.idx);
+        for (let d = 1; d <= m.days; d++) {
+          const dt = new Date(2027, m.idx, d);
+          const dow = dt.getDay();
+          const isWeekend = dow === 0 || dow === 6;
+          const isLastSat = dow === 6 && d === lastSatDay;
+          const id = `2027-${String(m.idx + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const sp = getSpecialDateInfo(m.idx, d);
+
+          const water = {};
+          WATER_SLOTS.forEach(w => { water[w.id] = false; });
+
+          const mayTarget = isWeekend ? 5000 : 3000;
+          const kokoTarget = computeKokoTargetForDay(id, cfg);
+
+          let defaultNote = '';
+          if (sp.isKokoBday) defaultNote = '🎂 မေ ၃ • ကိုကို့မွေးနေ့';
+          else if (sp.isMayBday) defaultNote = '🌸 ဩဂုတ် ၁ • မေ့မွေးနေ့';
+          else if (sp.isAnniversary) defaultNote = `💞 ${m.en} 8 • ကိုကို & မေ Anniversary နေ့`;
+          else if (isLastSat) defaultNote = 'Last-Sat Training (12:00 PM – 03:00 PM)';
+
+          days[id] = {
+            id,
+            dayNum: dayCounter++,
+            monthIdx: m.idx,
+            monthEn: m.en,
+            monthMm: m.mm,
+            dayOfMonth: d,
+            dow,
+            dowEn: DOW_EN[dow],
+            dowMm: DOW_MM[dow],
+            isWeekend,
+            isLastSat,
+            water,
+            gameCutoffDone: false,
+            sleepOnTimeDone: false,
+            streakCounted: false,
+            kokoChecks: {},
+            mayChecks: {},
+            kokoCustomItems: [],
+            mayCustomItems: [],
+            kokoTarget,
+            kokoActual: kokoTarget,
+            kokoSaved: false,
+            mayTarget,
+            mayActual: mayTarget,
+            maySaved: false,
+            note: defaultNote
+          };
+        }
+      }
+
+      const mayMonthlyPresave = {};
+      MONTHS_2027.forEach(m => {
+        mayMonthlyPresave[m.idx] = { amount: 100000, saved: false };
+      });
+
+      const penaltyChecks = {};
+      DEFAULT_PENALTY_RULES.forEach(r => { penaltyChecks[r.id] = false; });
+
+      const medicalChecks = {};
+      MEDICAL_CHECKLIST_ITEMS.forEach(c => { medicalChecks[c.id] = false; });
+
+      const roadmapChecks = { koko: {}, may: {}, marriage: {} };
+      ROADMAP_CHECKLISTS.koko.forEach(x => { roadmapChecks.koko[x.id] = false; });
+      ROADMAP_CHECKLISTS.may.forEach(x => { roadmapChecks.may[x.id] = false; });
+      ROADMAP_CHECKLISTS.marriage.forEach(x => { roadmapChecks.marriage[x.id] = false; });
+
+      return {
+        selectedDayId: '2027-01-01',
+        activeMonthIdx: 0,
+        activeTab: 1,
+        scheduleMode: 'auto',
+        personFilter: 'both',
+        savingsView: 'koko',
+        savingsFilterMode: 'month',
+        streak: 0,
+        shipConfig: cfg,
+        mayMonthlyPresave,
+        emergencyFund: {
+          healthBalance: 0,
+          healthTarget: 150000,
+          goodsBalance: 0,
+          goodsTarget: 100000
+        },
+        medicalCheckup: {
+          window: 'mar_apr',
+          selectedMonthIdx: 2,
+          budget: 80000,
+          note: 'ကျန်းမာရေးစစ်ဆေးမှု & သင်္ဘော Medical ကြိုတင်ပြင်ဆင်မှု',
+          checks: medicalChecks
+        },
+        penaltyRules: DEFAULT_PENALTY_RULES.map(r => ({ ...r })),
+        penaltyChecks,
+        penalties: [],
+        extraExpenses: [],
+        days,
+        roadmapChecks
+      };
+    }
+
+    function sanitizeState(rawParsed) {
+      const fallback = buildDefaultState();
+      if (!rawParsed || typeof rawParsed !== 'object') return fallback;
+
+      const cfgRaw = rawParsed.shipConfig && typeof rawParsed.shipConfig === 'object' ? rawParsed.shipConfig : {};
+      const defaults = buildDefaultState(cfgRaw);
+
+      const mergedDays = { ...defaults.days };
+      if (rawParsed.days && typeof rawParsed.days === 'object') {
+        Object.keys(mergedDays).forEach(k => {
+          const pDay = rawParsed.days[k];
+          if (pDay && typeof pDay === 'object') {
+            const baseDay = mergedDays[k];
+            const cleanWater = { ...baseDay.water };
+            if (pDay.water && typeof pDay.water === 'object') {
+              WATER_SLOTS.forEach(w => {
+                cleanWater[w.id] = Boolean(pDay.water[w.id]);
+              });
+            }
+            const gameDone = Boolean(pDay.gameCutoffDone);
+            const sleepDone = Boolean(pDay.sleepOnTimeDone);
+            const streakCounted = typeof pDay.streakCounted === 'boolean'
+              ? pDay.streakCounted
+              : Boolean(gameDone && sleepDone);
+
+            mergedDays[k] = {
+              ...baseDay,
+              water: cleanWater,
+              gameCutoffDone: gameDone,
+              sleepOnTimeDone: sleepDone,
+              streakCounted,
+              kokoChecks: pDay.kokoChecks && typeof pDay.kokoChecks === 'object' ? { ...pDay.kokoChecks } : {},
+              mayChecks: pDay.mayChecks && typeof pDay.mayChecks === 'object' ? { ...pDay.mayChecks } : {},
+              kokoCustomItems: Array.isArray(pDay.kokoCustomItems) ? pDay.kokoCustomItems.filter(x => x && typeof x === 'object') : [],
+              mayCustomItems: Array.isArray(pDay.mayCustomItems) ? pDay.mayCustomItems.filter(x => x && typeof x === 'object') : [],
+              kokoTarget: Number.isFinite(Number(pDay.kokoTarget)) ? Math.max(0, Number(pDay.kokoTarget)) : baseDay.kokoTarget,
+              kokoActual: Number.isFinite(Number(pDay.kokoActual)) ? Math.max(0, Number(pDay.kokoActual)) : baseDay.kokoActual,
+              kokoSaved: Boolean(pDay.kokoSaved),
+              mayTarget: Number.isFinite(Number(pDay.mayTarget)) ? Math.max(0, Number(pDay.mayTarget)) : baseDay.mayTarget,
+              mayActual: Number.isFinite(Number(pDay.mayActual)) ? Math.max(0, Number(pDay.mayActual)) : baseDay.mayActual,
+              maySaved: Boolean(pDay.maySaved),
+              note: typeof pDay.note === 'string' ? pDay.note : baseDay.note
+            };
+          }
+        });
+      }
+
+      const mergedPresave = { ...defaults.mayMonthlyPresave };
+      if (rawParsed.mayMonthlyPresave && typeof rawParsed.mayMonthlyPresave === 'object') {
+        MONTHS_2027.forEach(m => {
+          const entry = rawParsed.mayMonthlyPresave[m.idx];
+          if (entry && typeof entry === 'object') {
+            mergedPresave[m.idx] = {
+              amount: Number.isFinite(Number(entry.amount)) ? Math.max(0, Number(entry.amount)) : 100000,
+              saved: Boolean(entry.saved)
+            };
+          }
+        });
+      }
+
+      const mergedRules = Array.isArray(rawParsed.penaltyRules) && rawParsed.penaltyRules.length > 0
+        ? rawParsed.penaltyRules.filter(r => r && typeof r.id === 'string' && typeof r.text === 'string')
+        : defaults.penaltyRules;
+
+      const selectedDayId = mergedDays[rawParsed.selectedDayId] ? rawParsed.selectedDayId : '2027-01-01';
+      const activeMonthIdx = Number.isInteger(Number(rawParsed.activeMonthIdx)) && Number(rawParsed.activeMonthIdx) >= 0 && Number(rawParsed.activeMonthIdx) <= 11
+        ? Number(rawParsed.activeMonthIdx)
+        : mergedDays[selectedDayId].monthIdx;
+      const activeTab = [1, 2, 3].includes(Number(rawParsed.activeTab)) ? Number(rawParsed.activeTab) : 1;
+      const scheduleMode = ['auto', 'weekday', 'weekend', 'last_sat', 'sunday'].includes(rawParsed.scheduleMode)
+        ? rawParsed.scheduleMode
+        : 'auto';
+      const personFilter = ['both', 'koko', 'may'].includes(rawParsed.personFilter) ? rawParsed.personFilter : 'both';
+      const savingsView = ['koko', 'may', 'combined'].includes(rawParsed.savingsView) ? rawParsed.savingsView : 'koko';
+      const savingsFilterMode = ['month', 'special', 'all365'].includes(rawParsed.savingsFilterMode) ? rawParsed.savingsFilterMode : 'month';
+
+      return {
+        selectedDayId,
+        activeMonthIdx,
+        activeTab,
+        scheduleMode,
+        personFilter,
+        savingsView,
+        savingsFilterMode,
+        streak: Number.isFinite(Number(rawParsed.streak)) ? Math.max(0, Math.round(Number(rawParsed.streak))) : 0,
+        shipConfig: defaults.shipConfig,
+        mayMonthlyPresave: mergedPresave,
+        emergencyFund: {
+          healthBalance: Number.isFinite(Number(rawParsed.emergencyFund?.healthBalance)) ? Math.max(0, Number(rawParsed.emergencyFund.healthBalance)) : 0,
+          healthTarget: Number.isFinite(Number(rawParsed.emergencyFund?.healthTarget)) ? Math.max(0, Number(rawParsed.emergencyFund.healthTarget)) : 150000,
+          goodsBalance: Number.isFinite(Number(rawParsed.emergencyFund?.goodsBalance)) ? Math.max(0, Number(rawParsed.emergencyFund.goodsBalance)) : 0,
+          goodsTarget: Number.isFinite(Number(rawParsed.emergencyFund?.goodsTarget)) ? Math.max(0, Number(rawParsed.emergencyFund.goodsTarget)) : 100000
+        },
+        medicalCheckup: {
+          window: rawParsed.medicalCheckup?.window === 'oct_nov' ? 'oct_nov' : 'mar_apr',
+          selectedMonthIdx: Number.isInteger(Number(rawParsed.medicalCheckup?.selectedMonthIdx)) && Number(rawParsed.medicalCheckup?.selectedMonthIdx) >= 0 && Number(rawParsed.medicalCheckup?.selectedMonthIdx) <= 11
+            ? Number(rawParsed.medicalCheckup.selectedMonthIdx)
+            : 2,
+          budget: Number.isFinite(Number(rawParsed.medicalCheckup?.budget)) ? Math.max(0, Number(rawParsed.medicalCheckup.budget)) : 80000,
+          note: typeof rawParsed.medicalCheckup?.note === 'string' ? rawParsed.medicalCheckup.note : defaults.medicalCheckup.note,
+          checks: { ...defaults.medicalCheckup.checks, ...(rawParsed.medicalCheckup?.checks && typeof rawParsed.medicalCheckup.checks === 'object' ? rawParsed.medicalCheckup.checks : {}) }
+        },
+        penaltyRules: mergedRules,
+        penaltyChecks: { ...defaults.penaltyChecks, ...(rawParsed.penaltyChecks && typeof rawParsed.penaltyChecks === 'object' ? rawParsed.penaltyChecks : {}) },
+        penalties: Array.isArray(rawParsed.penalties) ? rawParsed.penalties.filter(p => p && typeof p === 'object') : [],
+        extraExpenses: Array.isArray(rawParsed.extraExpenses) ? rawParsed.extraExpenses.filter(x => x && typeof x === 'object') : [],
+        days: mergedDays,
+        roadmapChecks: {
+          koko: { ...defaults.roadmapChecks.koko, ...(rawParsed.roadmapChecks?.koko && typeof rawParsed.roadmapChecks.koko === 'object' ? rawParsed.roadmapChecks.koko : {}) },
+          may: { ...defaults.roadmapChecks.may, ...(rawParsed.roadmapChecks?.may && typeof rawParsed.roadmapChecks.may === 'object' ? rawParsed.roadmapChecks.may : {}) },
+          marriage: { ...defaults.roadmapChecks.marriage, ...(rawParsed.roadmapChecks?.marriage && typeof rawParsed.roadmapChecks.marriage === 'object' ? rawParsed.roadmapChecks.marriage : {}) }
+        }
+      };
+    }
+
+    function loadPlannerState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return buildDefaultState();
+        return sanitizeState(JSON.parse(raw));
+      } catch (e) {
+        return buildDefaultState();
+      }
+    }
+
+    let state = loadPlannerState();
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        showToast('LocalStorage သိမ်းဆည်းမှု နေရာပြည့်နေပါသည်', '⚠️');
+      }
+    }
+
+    function setText(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = String(val);
+    }
+
+    function setHtml(id, html) {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = String(html);
+    }
+
+    function fmtNum(val) {
+      const n = Number(val);
+      return (Number.isFinite(n) ? n : 0).toLocaleString('en-US');
+    }
+
+    function fmtMMK(val) {
+      return fmtNum(val) + ' MMK';
+    }
+
+    function escapeAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    let toastTimeout = null;
+    function showToast(msg, icon = '✨') {
+      try {
+        const banner = document.getElementById('toast-banner');
+        if (!banner) return;
+        setText('toast-text', msg);
+        setText('toast-icon', icon);
+        banner.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+        banner.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(hideToast, 2500);
+      } catch (e) {
+        // Ignore toast errors
+      }
+    }
+
+    function hideToast() {
+      try {
+        const banner = document.getElementById('toast-banner');
+        if (!banner) return;
+        banner.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        banner.classList.remove('opacity-100', 'translate-y-0');
+      } catch (e) {
+        // Ignore
+      }
+    }
+
+    function copyToClipboard(text, successMessage) {
+      const helper = document.createElement('textarea');
+      helper.value = String(text || '');
+      helper.style.position = 'fixed';
+      helper.style.left = '-9999px';
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage || 'Copy ကူးပြီးပါပြီ!', '✅');
+      } catch (err) {
+        showToast('Copy ကူးမရပါ', '⚠️');
+      }
+      document.body.removeChild(helper);
+    }
+
+    function getSortedDays() {
+      return Object.values(state.days).sort((a, b) => a.dayNum - b.dayNum);
+    }
+
+    function getCurrentDay() {
+      return state.days[state.selectedDayId] || state.days['2027-01-01'];
+    }
+
+    function jumpToNearestAnniversary() {
+      try {
+        const curDay = getCurrentDay();
+        const annivs = getSortedDays().filter(d => d.dayOfMonth === 8);
+        const target = annivs.find(d => d.dayNum >= curDay.dayNum) || annivs[0];
+        if (target) {
+          selectDay(target.id);
+          showToast(`💞 Anniversary နေ့ (${target.monthEn} 8, 2027) သို့ ရွှေ့ပြီးပါပြီ`, '💞');
+        }
+      } catch (e) {
+        showToast('Anniversary ရက်သို့ ရွှေ့မရပါ', '⚠️');
+      }
+    }
+
+    function recalculateKokoTargets() {
+      getSortedDays().forEach(d => {
+        const nextTarget = computeKokoTargetForDay(d.id, state.shipConfig);
+        const matchedOldTarget = Number(d.kokoActual) === Number(d.kokoTarget);
+        d.kokoTarget = nextTarget;
+        if (matchedOldTarget || !d.kokoSaved) {
+          d.kokoActual = nextTarget;
+        }
+      });
+    }
+
+    function toggleShipPhaseQuick() {
+      try {
+        const nextPhase = state.shipConfig.shipPhase === 'onboard_ship' ? 'pre_ship' : 'onboard_ship';
+        state.shipConfig.shipPhase = nextPhase;
+        if (nextPhase === 'onboard_ship' && !state.shipConfig.onboardStartDate) {
+          state.shipConfig.onboardStartDate = getCurrentDay().id;
+        }
+        recalculateKokoTargets();
+        persistState();
+        renderAll();
+        showToast(
+          nextPhase === 'onboard_ship'
+            ? `🚢 သင်္ဘောပေါ်စုငွေ Mode (${fmtNum(state.shipConfig.onboardShipTarget)} MMK/d) ပြောင်းပြီးပါပြီ`
+            : `⏳ သင်္ဘောမတက်ခင် Base Target (${fmtNum(state.shipConfig.preShipTarget)} MMK/d) ပြောင်းပြီးပါပြီ`,
+          '⚓'
+        );
+      } catch (e) {
+        showToast('Mode ပြောင်းမရပါ', '⚠️');
+      }
+    }
+
+    function updateKokoShipConfig() {
+      try {
+        const preEl = document.getElementById('koko-pre-target-input');
+        const onbEl = document.getElementById('koko-onboard-target-input');
+        const startEl = document.getElementById('koko-onboard-start-input');
+        if (preEl) state.shipConfig.preShipTarget = Math.max(500, Math.round(Number(preEl.value) || 1500));
+        if (onbEl) state.shipConfig.onboardShipTarget = Math.max(1500, Math.round(Number(onbEl.value) || 10000));
+        if (startEl) {
+          state.shipConfig.onboardStartDate = startEl.value || '';
+          if (startEl.value) state.shipConfig.shipPhase = 'onboard_ship';
+        }
+        recalculateKokoTargets();
+        persistState();
+        renderAll();
+        showToast('ကိုကို့ သင်္ဘောစုငွေ သတ်မှတ်ချက် သိမ်းဆည်းပြီးပါပြီ', '⚓');
+      } catch (e) {
+        showToast('သင်္ဘောစုငွေ သိမ်းဆည်းမရပါ', '⚠️');
+      }
+    }
+
+    function toggleMayPresave() {
+      try {
+        const mIdx = state.activeMonthIdx;
+        const cur = state.mayMonthlyPresave[mIdx] || { amount: 100000, saved: false };
+        cur.saved = !cur.saved;
+        state.mayMonthlyPresave[mIdx] = cur;
+        persistState();
+        renderTab2Savings();
+        showToast(cur.saved ? `🌸 ${MONTHS_2027[mIdx].en} မေ့ ၁၀၀,၀၀၀ ကြိုဖယ်စု မှတ်ပြီးပါပြီ` : 'ပြန်ပြင်ပြီးပါပြီ', '🌸');
+      } catch (e) {
+        showToast('ပြင်ဆင်မရပါ', '⚠️');
+      }
+    }
+
+    function updateMayPresaveAmount(rawVal) {
+      try {
+        const mIdx = state.activeMonthIdx;
+        const amt = Math.max(0, Math.round(Number(rawVal) || 0));
+        const cur = state.mayMonthlyPresave[mIdx] || { amount: 100000, saved: false };
+        cur.amount = amt;
+        if (amt > 0) cur.saved = true;
+        state.mayMonthlyPresave[mIdx] = cur;
+        persistState();
+        renderTab2Savings();
+        showToast('မေ့ လစဉ် ကြိုဖယ်စု ပမာဏ သိမ်းဆည်းပြီးပါပြီ', '🌸');
+      } catch (e) {
+        showToast('ပမာဏ သိမ်းဆည်းမရပါ', '⚠️');
+      }
+    }
+
+    function updateEmergencyTarget(kind, rawVal) {
+      try {
+        const val = Math.max(0, Math.round(Number(rawVal) || 0));
+        if (kind === 'health') state.emergencyFund.healthTarget = val;
+        else state.emergencyFund.goodsTarget = val;
+        persistState();
+        renderTab3Roadmap();
+        showToast('အရေးပေါ်ရန်ပုံငွေ Target သိမ်းဆည်းပြီးပါပြီ', '🛟');
+      } catch (e) {
+        showToast('Target သိမ်းဆည်းမရပါ', '⚠️');
+      }
+    }
+
+    function adjustEmergency(kind, delta) {
+      try {
+        if (kind === 'health') {
+          state.emergencyFund.healthBalance = Math.max(0, Number(state.emergencyFund.healthBalance || 0) + Number(delta || 0));
+        } else {
+          state.emergencyFund.goodsBalance = Math.max(0, Number(state.emergencyFund.goodsBalance || 0) + Number(delta || 0));
+        }
+        persistState();
+        renderTab3Roadmap();
+        showToast(delta >= 0 ? `အရေးပေါ်ရန်ပုံငွေ +${fmtNum(delta)} MMK ထည့်ပြီးပါပြီ` : `အရေးပေါ်ရန်ပုံငွေထဲမှ ${fmtNum(Math.abs(delta))} MMK သုံးစွဲပြီးပါပြီ`, '🛟');
+      } catch (e) {
+        showToast('အရေးပေါ်ရန်ပုံငွေ ပြင်ဆင်မရပါ', '⚠️');
+      }
+    }
+
+    function selectMedicalWindow(win) {
+      try {
+        state.medicalCheckup.window = win;
+        if (win === 'mar_apr' && ![2, 3].includes(Number(state.medicalCheckup.selectedMonthIdx))) {
+          state.medicalCheckup.selectedMonthIdx = 2;
+        } else if (win === 'oct_nov' && ![9, 10].includes(Number(state.medicalCheckup.selectedMonthIdx))) {
+          state.medicalCheckup.selectedMonthIdx = 9;
+        }
+        persistState();
+        renderTab3Roadmap();
+        showToast(win === 'mar_apr' ? '🌱 မတ် / ဧပြီ (Mar–Apr) Window ရွေးချယ်ပြီးပါပြီ' : '🍂 အောက်တိုဘာ / နိုဝင်ဘာ (Oct–Nov) Window ရွေးချယ်ပြီးပါပြီ', '🩺');
+      } catch (e) {
+        showToast('Medical Window ရွေးမရပါ', '⚠️');
+      }
+    }
+
+    function updateMedicalPlan() {
+      try {
+        const mSel = document.getElementById('medical-month-select');
+        const bInp = document.getElementById('medical-budget-input');
+        const nInp = document.getElementById('medical-note-input');
+        if (mSel) state.medicalCheckup.selectedMonthIdx = Number(mSel.value);
+        if (bInp) state.medicalCheckup.budget = Math.max(0, Math.round(Number(bInp.value) || 0));
+        if (nInp) state.medicalCheckup.note = nInp.value.trim();
+        persistState();
+        showToast('Medical Checkup အစီအစဉ် သိမ်းဆည်းပြီးပါပြီ', '🩺');
+      } catch (e) {
+        showToast('Medical Plan သိမ်းဆည်းမရပါ', '⚠️');
+      }
+    }
+
+    function toggleMedicalCheckItem(id) {
+      try {
+        state.medicalCheckup.checks[id] = !state.medicalCheckup.checks[id];
+        persistState();
+        renderTab3Roadmap();
+      } catch (e) {
+        showToast('Checklist ပြင်မရပါ', '⚠️');
+      }
+    }
+
+    function togglePenaltyRuleCheck(id) {
+      try {
+        state.penaltyChecks[id] = !state.penaltyChecks[id];
+        persistState();
+        renderTab3Roadmap();
+      } catch (e) {
+        showToast('အပြစ်စည်းမျဉ်း ပြင်မရပါ', '⚠️');
+      }
+    }
+
+    function addCustomPenaltyRule(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      try {
+        const input = document.getElementById('custom-penalty-rule-input');
+        if (!input) return;
+        const txt = input.value.trim();
+        if (!txt) return;
+        const id = 'pr-' + Date.now();
+        state.penaltyRules.push({ id, text: txt });
+        state.penaltyChecks[id] = false;
+        input.value = '';
+        persistState();
+        renderTab3Roadmap();
+        showToast('အပြစ်စည်းမျဉ်းသစ် ထည့်ပြီးပါပြီ', '⚖️');
+      } catch (err) {
+        showToast('အပြစ်စည်းမျဉ်း ထည့်မရပါ', '⚠️');
+      }
+    }
+
+    function addPenaltyLog(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      try {
+        const dateEl = document.getElementById('penalty-date');
+        const personEl = document.getElementById('penalty-person');
+        const ruleEl = document.getElementById('penalty-rule-select');
+        const reasonEl = document.getElementById('penalty-reason');
+        if (!reasonEl) return;
+
+        const dateVal = (dateEl && dateEl.value) ? dateEl.value : getCurrentDay().id;
+        const personVal = (personEl && personEl.value) ? personEl.value : 'ကိုကို';
+        const ruleVal = (ruleEl && ruleEl.value) ? ruleEl.value : (state.penaltyRules[0]?.text || 'Self Penalty');
+        const reasonVal = reasonEl.value.trim();
+        if (!reasonVal) return;
+
+        state.penalties.unshift({
+          id: 'p-' + Date.now(),
+          date: dateVal,
+          person: personVal,
+          rule: ruleVal,
+          reason: reasonVal
+        });
+        reasonEl.value = '';
+        persistState();
+        renderTab3Roadmap();
+        showToast(`${personVal} Plan ပျက်ကွက်မှု မှတ်တမ်းတင်ပြီးပါပြီ`, '⚖️');
+      } catch (err) {
+        showToast('မှတ်တမ်းတင်မရပါ', '⚠️');
+      }
+    }
+
+    function removePenaltyLog(id) {
+      try {
+        state.penalties = state.penalties.filter(p => p.id !== id);
+        persistState();
+        renderTab3Roadmap();
+        showToast('မှတ်တမ်း ဖျက်ပြီးပါပြီ', '🗑️');
+      } catch (e) {
+        showToast('ဖျက်မရပါ', '⚠️');
+      }
+    }
+
+    function addExtraExpense(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      try {
+        const dateEl = document.getElementById('extra-exp-date');
+        const personEl = document.getElementById('extra-exp-person');
+        const catEl = document.getElementById('extra-exp-cat');
+        const amtEl = document.getElementById('extra-exp-amount');
+        const noteEl = document.getElementById('extra-exp-note');
+        if (!amtEl || !noteEl) return;
+
+        const dateVal = (dateEl && dateEl.value) ? dateEl.value : getCurrentDay().id;
+        const personVal = (personEl && personEl.value) ? personEl.value : 'ကိုကို';
+        const catVal = (catEl && catEl.value) ? catEl.value : 'အပိုစရိတ်';
+        const amtVal = Math.max(0, Math.round(Number(amtEl.value) || 0));
+        const noteVal = noteEl.value.trim();
+        if (!amtVal || !noteVal) return;
+
+        state.extraExpenses.unshift({
+          id: 'ex-' + Date.now(),
+          date: dateVal,
+          person: personVal,
+          category: catVal,
+          amount: amtVal,
+          note: noteVal
+        });
+        amtEl.value = '';
+        noteEl.value = '';
+        persistState();
+        renderTab3Roadmap();
+        showToast(`အပိုကုန်ကျစရိတ် ${fmtMMK(amtVal)} မှတ်တမ်းတင်ပြီးပါပြီ`, '🧾');
+      } catch (err) {
+        showToast('အပိုကုန်ကျစရိတ် ထည့်မရပါ', '⚠️');
+      }
+    }
+
+    function removeExtraExpense(id) {
+      try {
+        state.extraExpenses = state.extraExpenses.filter(x => x.id !== id);
+        persistState();
+        renderTab3Roadmap();
+        showToast('အပိုကုန်ကျစရိတ် ဖျက်ပြီးပါပြီ', '🗑️');
+      } catch (e) {
+        showToast('ဖျက်မရပါ', '⚠️');
+      }
+    }
+
+    function resolveScheduleMode(dayObj) {
+      if (state.scheduleMode !== 'auto') return state.scheduleMode;
+      if (!dayObj) return 'weekday';
+      if (dayObj.isLastSat) return 'last_sat';
+      if (dayObj.dow === 0) return 'sunday';
+      if (dayObj.dow === 6) return 'weekend';
+      return 'weekday';
+    }
+
+    function setPersonFilter(filterKey) {
+      state.personFilter = ['both', 'koko', 'may'].includes(filterKey) ? filterKey : 'both';
+      persistState();
+      renderTab1Schedule();
+    }
+
+    function setSavingsView(viewKey) {
+      state.savingsView = ['koko', 'may', 'combined'].includes(viewKey) ? viewKey : 'koko';
+      persistState();
+      renderTab2Savings();
+    }
+
+    function setSavingsFilterMode(modeKey) {
+      state.savingsFilterMode = ['month', 'special', 'all365'].includes(modeKey) ? modeKey : 'month';
+      persistState();
+      renderTab2Savings();
+    }
+
+    function switchMainTab(tabNum) {
+      try {
+        const nextTab = [1, 2, 3].includes(Number(tabNum)) ? Number(tabNum) : 1;
+        state.activeTab = nextTab;
+        persistState();
+        [1, 2, 3].forEach(n => {
+          const panel = document.getElementById(`panel-tab-${n}`);
+          const btn = document.getElementById(`nav-tab-${n}`);
+          if (panel) panel.classList.toggle('hidden', n !== nextTab);
+          if (btn) {
+            btn.className = n === nextTab
+              ? 'py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition bg-indigo-600 text-white cursor-pointer'
+              : 'py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:bg-surfaceElev cursor-pointer';
+          }
+        });
+        renderAll();
+      } catch (e) {
+        showToast('Tab ပြောင်းမရပါ', '⚠️');
+      }
+    }
+
+    function populateDayPickers() {
+      const curDay = getCurrentDay();
+      const monthSel = document.getElementById('month-selector');
+      if (monthSel) {
+        monthSel.innerHTML = MONTHS_2027.map(m =>
+          `<option value="${m.idx}" ${m.idx === curDay.monthIdx ? 'selected' : ''}>${m.en} (${m.mm})</option>`
+        ).join('');
+      }
+
+      const daySel = document.getElementById('day-selector');
+      if (daySel) {
+        const sameMonthDays = getSortedDays().filter(d => d.monthIdx === curDay.monthIdx);
+        daySel.innerHTML = sameMonthDays.map(d => {
+          const sp = getSpecialDateInfo(d.monthIdx, d.dayOfMonth);
+          let mark = '';
+          if (sp.isKokoBday) mark += ' [🎂 ကိုကို့မွေးနေ့]';
+          if (sp.isMayBday) mark += ' [🌸 မေ့မွေးနေ့]';
+          if (sp.isAnniversary) mark += ' [💞 Anniversary]';
+          if (d.isLastSat) mark += ' [Training]';
+          else if (d.isWeekend) mark += ' [Wknd]';
+          return `<option value="${d.id}" ${d.id === curDay.id ? 'selected' : ''}>${d.monthEn} ${d.dayOfMonth} (${d.dowEn})${mark}</option>`;
+        }).join('');
+      }
+    }
+
+    function onMonthSelect(mIdxStr) {
+      try {
+        const mIdx = Number(mIdxStr);
+        const firstDay = getSortedDays().find(d => d.monthIdx === mIdx);
+        if (firstDay) {
+          state.selectedDayId = firstDay.id;
+          state.activeMonthIdx = mIdx;
+          persistState();
+          renderAll();
+        }
+      } catch (e) {
+        showToast('လ ပြောင်းမရပါ', '⚠️');
+      }
+    }
+
+    function selectDay(dayId) {
+      try {
+        if (!dayId || !state.days[dayId]) return;
+        state.selectedDayId = dayId;
+        state.activeMonthIdx = state.days[dayId].monthIdx;
+        persistState();
+        renderAll();
+      } catch (e) {
+        showToast('ရက်စွဲ ရွေးမရပါ', '⚠️');
+      }
+    }
+
+    function stepDay(delta) {
+      try {
+        const list = getSortedDays();
+        if (!list.length) return;
+        const idx = list.findIndex(d => d.id === state.selectedDayId);
+        const safeIdx = idx >= 0 ? idx : 0;
+        const nextIdx = (safeIdx + Number(delta || 0) + list.length) % list.length;
+        selectDay(list[nextIdx].id);
+      } catch (e) {
+        showToast('ရက်ပြောင်းမရပါ', '⚠️');
+      }
+    }
+
+    function renderHeaderAndMetrics() {
+      try {
+        const curDay = getCurrentDay();
+        setText('header-day-counter', `Day ${curDay.dayNum} / 365`);
+        populateDayPickers();
+
+        const isOnboard = state.shipConfig.shipPhase === 'onboard_ship';
+        setText('header-ship-status-pill', isOnboard
+          ? `🚢 သင်္ဘောပေါ်စုငွေ Mode (Target ${fmtNum(state.shipConfig.onboardShipTarget)}/d)`
+          : `⏳ သင်္ဘောမတက်ရသေး (Base ≥ ${fmtNum(state.shipConfig.preShipTarget)}/d)`
+        );
+
+        const sp = getSpecialDateInfo(curDay.monthIdx, curDay.dayOfMonth);
+        const specialEl = document.getElementById('day-special-tag');
+        const headerBanner = document.getElementById('header-special-banner');
+
+        if (headerBanner) {
+          if (sp.banner) {
+            headerBanner.className = `rounded-2xl p-3.5 border space-y-0.5 ${sp.banner.cls}`;
+            headerBanner.innerHTML = `
+              <div class="text-xs sm:text-sm font-extrabold num">${sp.banner.title}</div>
+              <p class="text-[11px] sm:text-xs opacity-95">${sp.banner.desc}</p>
+            `;
+          } else {
+            headerBanner.className = 'hidden rounded-2xl p-3.5 border space-y-0.5';
+            headerBanner.innerHTML = '';
+          }
+        }
+
+        if (specialEl) {
+          if (sp.badges.length > 0) {
+            setText('day-meta-label', `${curDay.monthEn} ${curDay.dayOfMonth} (${curDay.dowEn}/${curDay.dowMm})`);
+            specialEl.className = `text-[10px] font-extrabold px-2 py-0.5 rounded-md num ${sp.badges[0].cls}`;
+            specialEl.textContent = sp.badges.map(b => b.text).join(' • ');
+          } else if (curDay.isLastSat) {
+            setText('day-meta-label', `${curDay.dowEn} (${curDay.dowMm}) • Last Saturday`);
+            specialEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-200 border border-amber-400/35 num';
+            specialEl.textContent = 'Training 12:00–03:00 PM';
+          } else if (curDay.dow === 0) {
+            setText('day-meta-label', `${curDay.dowEn} (${curDay.dowMm}) • Sunday`);
+            specialEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-200 border border-emerald-400/35';
+            specialEl.textContent = 'Weekly Reset Day';
+          } else if (curDay.dow === 6) {
+            setText('day-meta-label', `${curDay.dowEn} (${curDay.dowMm}) • Weekend`);
+            specialEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-200 border border-rose-400/35';
+            specialEl.textContent = 'Weekend Mode';
+          } else {
+            setText('day-meta-label', `${curDay.dowEn} (${curDay.dowMm}) • Weekday`);
+            specialEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 num';
+            specialEl.textContent = 'Office 09–04 • Pick up မေ 03:45';
+          }
+        }
+
+        let glassesDone = 0;
+        setHtml('water-glasses-grid', WATER_SLOTS.map(w => {
+          const active = Boolean(curDay.water && curDay.water[w.id]);
+          if (active) glassesDone++;
+          return `
+            <button type="button" onclick="toggleWaterSlot('${w.id}')" title="${escapeAttr(w.time + ' — ' + w.label)}"
+              class="p-1.5 rounded-xl border text-center transition cursor-pointer ${
+                active
+                  ? 'bg-sky-500 text-slate-950 border-sky-300 font-extrabold'
+                  : 'bg-obsidian/80 text-slate-200 border-rim hover:border-sky-400/50'
+              }">
+              <div class="text-[10px] font-extrabold num">${active ? '💧' : '🥛'} ${w.time.replace(' AM', '').replace(' PM', '')}</div>
+              <div class="text-[9px] truncate opacity-85">${w.label}</div>
+            </button>
+          `;
+        }).join(''));
+        setText('water-summary-count', `${glassesDone} / 8 Glasses`);
+        setText('water-ml-summary', `${glassesDone * 250} ml / 2,000 ml`);
+
+        setText('streak-value', state.streak);
+        const gameBtn = document.getElementById('game-cutoff-btn');
+        const sleepBtn = document.getElementById('sleep-discipline-btn');
+        setText('game-cutoff-label', curDay.gameCutoffDone ? '✅ 09:15 PM ဂိမ်းပိတ်ပြီး' : '🛑 ဂိမ်းပိတ်ရန်');
+        setText('sleep-discipline-label', curDay.sleepOnTimeDone ? '✅ 10:30 PM အိပ်ရာဝင်ပြီး' : '😴 အိပ်ရာဝင်ရန်');
+
+        if (gameBtn) {
+          gameBtn.className = curDay.gameCutoffDone
+            ? 'p-2 rounded-xl border text-left transition cursor-pointer bg-emerald-500/20 border-emerald-400/50'
+            : 'p-2 rounded-xl border text-left transition cursor-pointer bg-obsidian/70 border-rim hover:border-amber-400/50';
+        }
+        if (sleepBtn) {
+          sleepBtn.className = curDay.sleepOnTimeDone
+            ? 'p-2 rounded-xl border text-left transition cursor-pointer bg-emerald-500/20 border-emerald-400/50'
+            : 'p-2 rounded-xl border text-left transition cursor-pointer bg-obsidian/70 border-rim hover:border-emerald-400/50';
+        }
+
+        const allDays = getSortedDays();
+        const activeMonth = state.activeMonthIdx;
+
+        const kokoDayAmt = curDay.kokoSaved ? Number(curDay.kokoActual || 0) : 0;
+        const mayDayAmt = curDay.maySaved ? Number(curDay.mayActual || 0) : 0;
+        const kokoDayDiff = kokoDayAmt - Number(curDay.kokoTarget || 1500);
+        const mayDayDiff = mayDayAmt - Number(curDay.mayTarget || 3000);
+        const combinedDayAmt = kokoDayAmt + mayDayAmt;
+        const dayTarget = Number(curDay.kokoTarget || 1500) + Number(curDay.mayTarget || 3000);
+        const dayDiff = combinedDayAmt - dayTarget;
+
+        let monthActual = 0, monthTarget = 0;
+        let yearActual = 0, yearTarget = 0;
+
+        for (const d of allDays) {
+          const dTarget = Number(d.kokoTarget || 1500) + Number(d.mayTarget || 3000);
+          const dActual = (d.kokoSaved ? Number(d.kokoActual || 0) : 0) + (d.maySaved ? Number(d.mayActual || 0) : 0);
+          yearTarget += dTarget;
+          yearActual += dActual;
+          if (d.monthIdx === activeMonth) {
+            monthTarget += dTarget;
+            monthActual += dActual;
+          }
+        }
+
+        const monthDiff = monthActual - monthTarget;
+        const yearDiff = yearActual - yearTarget;
+        const threeYearActual = yearActual * 3;
+        const threeYearTarget = yearTarget * 3;
+        const threeYearDiff = threeYearActual - threeYearTarget;
+        const mLabel = MONTHS_2027[activeMonth] ? MONTHS_2027[activeMonth].en : 'Month';
+
+        setText('sum-koko-day', fmtMMK(kokoDayAmt));
+        setText('sum-koko-day-diff', `Diff: ${kokoDayDiff >= 0 ? '+' : ''}${fmtNum(kokoDayDiff)}`);
+
+        setText('sum-may-day', fmtMMK(mayDayAmt));
+        setText('sum-may-day-diff', `Diff: ${mayDayDiff >= 0 ? '+' : ''}${fmtNum(mayDayDiff)}`);
+
+        setText('sum-combined-day', fmtMMK(combinedDayAmt));
+        setText('sum-day-diff', `Diff vs Target: ${dayDiff >= 0 ? '+' : ''}${fmtNum(dayDiff)}`);
+
+        setText('sum-month-total', fmtMMK(monthActual));
+        setText('sum-month-diff', `${mLabel} Diff: ${monthDiff >= 0 ? '+' : ''}${fmtNum(monthDiff)}`);
+
+        setText('sum-year-total', fmtMMK(yearActual));
+        setText('sum-year-diff', `365d Diff: ${yearDiff >= 0 ? '+' : ''}${fmtNum(yearDiff)}`);
+
+        setText('sum-3yr-total', fmtMMK(threeYearActual));
+        setText('sum-3yr-diff', `3-Yr Diff: ${threeYearDiff >= 0 ? '+' : ''}${fmtNum(threeYearDiff)}`);
+      } catch (e) {
+        // Safe fallback
+      }
+    }
+
+    function toggleWaterSlot(slotId) {
+      try {
+        const curDay = getCurrentDay();
+        if (!curDay.water) curDay.water = {};
+        curDay.water[slotId] = !curDay.water[slotId];
+        persistState();
+        renderHeaderAndMetrics();
+        const count = Object.values(curDay.water).filter(Boolean).length;
+        showToast(`💧 ရေ ${count}/8 ခွက် (${count * 250} ml)`, '💧');
+      } catch (e) {
+        showToast('ရေသောက်မှတ်တမ်း ပြင်မရပါ', '⚠️');
+      }
+    }
+
+    function resetDayWater() {
+      try {
+        const curDay = getCurrentDay();
+        curDay.water = {};
+        WATER_SLOTS.forEach(w => { curDay.water[w.id] = false; });
+        persistState();
+        renderHeaderAndMetrics();
+        showToast('ဒီနေ့ ရေသောက်မှတ်တမ်း Reset လုပ်ပြီးပါပြီ', '🥛');
+      } catch (e) {
+        showToast('Reset လုပ်မရပါ', '⚠️');
+      }
+    }
+
+    function toggleDailyDiscipline(key) {
+      try {
+        if (key !== 'gameCutoffDone' && key !== 'sleepOnTimeDone') return;
+        const curDay = getCurrentDay();
+        curDay[key] = !curDay[key];
+        const bothDone = Boolean(curDay.gameCutoffDone && curDay.sleepOnTimeDone);
+
+        if (bothDone && !curDay.streakCounted) {
+          curDay.streakCounted = true;
+          state.streak += 1;
+          showToast(`🔥 09:15 ဂိမ်းပိတ် & 10:30 အိပ်ပြီးပြီ! Streak: ${state.streak}d`, '🌙');
+        } else if (!bothDone && curDay.streakCounted) {
+          curDay.streakCounted = false;
+          state.streak = Math.max(0, state.streak - 1);
+          showToast('စည်းကမ်း ပြန်ပြင်ပြီးပါပြီ', '🌙');
+        } else {
+          showToast(curDay[key] ? 'စည်းကမ်း မှတ်တမ်းတင်ပြီးပါပြီ' : 'ပြန်ပြင်ပြီးပါပြီ', '🌙');
+        }
+        persistState();
+        renderHeaderAndMetrics();
+      } catch (e) {
+        showToast('စည်းကမ်း မှတ်တမ်းတင်မရပါ', '⚠️');
+      }
+    }
+
+    function changeStreak(delta) {
+      try {
+        state.streak = Math.max(0, Number(state.streak || 0) + Number(delta || 0));
+        persistState();
+        renderHeaderAndMetrics();
+      } catch (e) {
+        // Ignore
+      }
+    }
+
+    function setScheduleMode(mode) {
+      state.scheduleMode = ['auto', 'weekday', 'weekend', 'last_sat', 'sunday'].includes(mode) ? mode : 'auto';
+      persistState();
+      renderTab1Schedule();
+    }
+
+    function renderModeButtons(effectiveMode) {
+      const modes = ['auto', 'weekday', 'weekend', 'last_sat', 'sunday'];
+      modes.forEach(m => {
+        const btn = document.getElementById(`mode-btn-${m}`);
+        if (!btn) return;
+        const isSelected = state.scheduleMode === m;
+        btn.className = isSelected
+          ? 'text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-indigo-600 text-white cursor-pointer'
+          : 'text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-obsidian text-slate-300 border border-rim hover:bg-slate-800 cursor-pointer';
+      });
+
+      const modeLabels = {
+        weekday: 'Weekday (Mon–Fri • Office 09–04 • Pick up 03:45 • 🇰🇷 ကိုရီးယားစာ)',
+        weekend: 'Weekend (Sat • 24h Synced ကိုကို & မေ)',
+        last_sat: 'Last-Sat Training (12:00 PM – 03:00 PM • Pick up 03:00 PM)',
+        sunday: 'Sunday Weekly Reset (24h Synced)'
+      };
+      const prefix = state.scheduleMode === 'auto' ? 'Auto → ' : '';
+      setText('t1-active-mode-badge', prefix + (modeLabels[effectiveMode] || modeLabels.weekday));
+    }
+
+    function renderPersonFilterButtons() {
+      const configs = [
+        { key: 'both', cls: 'bg-indigo-600 text-white border-indigo-400' },
+        { key: 'koko', cls: 'bg-indigo-500 text-white border-indigo-300' },
+        { key: 'may', cls: 'bg-rose-600 text-white border-rose-400' }
+      ];
+      configs.forEach(c => {
+        const btn = document.getElementById(`person-filter-${c.key}`);
+        if (!btn) return;
+        btn.className = state.personFilter === c.key
+          ? `text-xs font-bold px-3 py-1.5 rounded-xl border transition cursor-pointer ${c.cls}`
+          : 'text-xs font-bold px-3 py-1.5 rounded-xl border transition cursor-pointer bg-obsidian text-slate-300 border-rim hover:bg-slate-800';
+      });
+
+      const container = document.getElementById('t1-schedule-container');
+      const kokoCol = document.getElementById('t1-koko-column');
+      const mayCol = document.getElementById('t1-may-column');
+      const kokoProg = document.getElementById('t1-koko-progress-box');
+      const mayProg = document.getElementById('t1-may-progress-box');
+      const progGrid = document.getElementById('t1-progress-grid');
+
+      if (state.personFilter === 'koko') {
+        if (container) container.className = 'grid grid-cols-1 gap-4';
+        if (kokoCol) kokoCol.classList.remove('hidden');
+        if (mayCol) mayCol.classList.add('hidden');
+        if (progGrid) progGrid.className = 'grid grid-cols-1 gap-3';
+        if (kokoProg) kokoProg.classList.remove('hidden');
+        if (mayProg) mayProg.classList.add('hidden');
+      } else if (state.personFilter === 'may') {
+        if (container) container.className = 'grid grid-cols-1 gap-4';
+        if (kokoCol) kokoCol.classList.add('hidden');
+        if (mayCol) mayCol.classList.remove('hidden');
+        if (progGrid) progGrid.className = 'grid grid-cols-1 gap-3';
+        if (kokoProg) kokoProg.classList.add('hidden');
+        if (mayProg) mayProg.classList.remove('hidden');
+      } else {
+        if (container) container.className = 'grid grid-cols-1 lg:grid-cols-2 gap-4';
+        if (kokoCol) kokoCol.classList.remove('hidden');
+        if (mayCol) mayCol.classList.remove('hidden');
+        if (progGrid) progGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3';
+        if (kokoProg) kokoProg.classList.remove('hidden');
+        if (mayProg) mayProg.classList.remove('hidden');
+      }
+    }
+
+    function buildPersonRows(person, curDay, effectiveMode, sp) {
+      const isKoko = person === 'koko';
+      const baseList = isKoko
+        ? (KOKO_SCHEDULE_TEMPLATES[effectiveMode] || KOKO_SCHEDULE_TEMPLATES.weekday)
+        : (MAY_SCHEDULE_TEMPLATES[effectiveMode] || MAY_SCHEDULE_TEMPLATES.weekday);
+      const checksObj = isKoko ? (curDay.kokoChecks || {}) : (curDay.mayChecks || {});
+      const customList = isKoko ? (curDay.kokoCustomItems || []) : (curDay.mayCustomItems || []);
+
+      const specialRows = [];
+      if (isKoko && sp.isKokoBday) {
+        specialRows.push({
+          id: 'sp_koko_bday',
+          time: '🎂 မေ ၃ • ကိုကို့မွေးနေ့',
+          title: 'ကိုကို့မွေးနေ့ (May 3) — မွေးနေ့အမှတ်တရ & ဆုတောင်းချက်',
+          detail: 'ကိုကို့ မွေးနေ့အတွက် ကျန်းမာရေး၊ သင်္ဘောအောင်မြင်မှုနှင့် မေ့အတူ ပျော်ရွှင်သောဘဝအတွက် အမှန်ခြစ်ပါ။',
+          checked: Boolean(checksObj['sp_koko_bday']),
+          isCustom: false,
+          isSpecial: true
+        });
+      }
+      if (!isKoko && sp.isMayBday) {
+        specialRows.push({
+          id: 'sp_may_bday',
+          time: '🌸 ဩဂုတ် ၁ • မေ့မွေးနေ့',
+          title: 'မေ့မွေးနေ့ (Aug 1) — မေ့ မွေးနေ့အမှတ်တရ & ဂရုစိုက်မှု',
+          detail: 'မေ့ မွေးနေ့အတွက် ကိုကိုနဲ့ မေတို့၏ အမှတ်တရနှင့် ချစ်ခြင်းမေတ္တာကို မှတ်တမ်းတင်ပါ။',
+          checked: Boolean(checksObj['sp_may_bday']),
+          isCustom: false,
+          isSpecial: true
+        });
+      }
+      if (sp.isAnniversary) {
+        specialRows.push({
+          id: 'sp_anniv',
+          time: '💞 Anniversary နေ့',
+          title: `${isKoko ? 'ကိုကို့' : 'မေ့'} Anniversary Mark (${curDay.monthEn} 8)`,
+          detail: 'လစဉ် ၈ ရက် Anniversary နေ့တွင် ကိုကိုနဲ့ မေတို့၏ ပန်းတိုင်နှင့် စုငွေကို အတူတူ ပြန်စစ်ဆေးပါ။',
+          checked: Boolean(checksObj['sp_anniv']),
+          isCustom: false,
+          isSpecial: true
+        });
+      }
+
+      return [
+        ...specialRows,
+        ...baseList.map(item => ({
+          id: item.id,
+          time: item.time,
+          title: item.title,
+          detail: item.detail,
+          checked: Boolean(checksObj[item.id]),
+          isCustom: false,
+          isSpecial: false
+        })),
+        ...customList.map(c => ({
+          id: c.id,
+          time: c.time || 'Custom',
+          title: c.title,
+          detail: isKoko ? 'ကိုကို့ ကိုယ်ပိုင် Checklist Item' : 'မေ့ ကိုယ်ပိုင် Checklist Item',
+          checked: Boolean(c.checked),
+          isCustom: true,
+          isSpecial: false
+        }))
+      ];
+    }
+
+    function renderPersonRowHtml(person, r) {
+      const timeBadgeCls = r.isSpecial
+        ? 'bg-amber-500/20 text-amber-200 border border-amber-400/40'
+        : person === 'koko'
+          ? 'bg-indigo-500/15 text-indigo-300 border border-indigo-400/25'
+          : 'bg-rose-500/15 text-rose-300 border border-rose-400/25';
+
+      return `
+        <div class="bg-obsidian/90 rounded-2xl p-3 border transition flex items-start justify-between gap-3 ${
+          r.checked
+            ? 'border-emerald-500/40 bg-emerald-950/15'
+            : r.isSpecial
+              ? 'border-amber-400/50 bg-amber-950/15'
+              : 'border-rim hover:border-slate-600'
+        }">
+          <label class="flex items-start gap-3 cursor-pointer flex-1 select-none min-w-0">
+            <input type="checkbox" ${r.checked ? 'checked' : ''}
+              onchange="toggleScheduleRow('${person}', '${escapeAttr(r.id)}', ${r.isCustom})"
+              class="mt-1 w-4 h-4 rounded bg-surface border-slate-600 cursor-pointer shrink-0" />
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-extrabold ${timeBadgeCls} px-2 py-0.5 rounded-lg num">${escapeAttr(r.time)}</span>
+                ${r.isCustom ? '<span class="text-[10px] font-bold bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-md">Custom</span>' : ''}
+              </div>
+              <div class="text-xs sm:text-sm font-bold text-white mt-1 ${r.checked ? 'line-through text-slate-400' : ''}">${escapeAttr(r.title)}</div>
+              <p class="text-[11px] text-slate-400 mt-0.5">${escapeAttr(r.detail)}</p>
+            </div>
+          </label>
+          ${r.isCustom ? `
+            <button type="button" onclick="removeCustomScheduleItem('${person}', '${escapeAttr(r.id)}')" title="Delete"
+              class="text-slate-400 hover:text-rose-400 text-xs font-bold px-2 py-1 rounded-lg hover:bg-rose-950/40 transition cursor-pointer shrink-0">✕</button>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderTab1Schedule() {
+      try {
+        const curDay = getCurrentDay();
+        const effectiveMode = resolveScheduleMode(curDay);
+        renderModeButtons(effectiveMode);
+        renderPersonFilterButtons();
+
+        const sp = getSpecialDateInfo(curDay.monthIdx, curDay.dayOfMonth);
+        const markSuffix = sp.badges.length > 0 ? ` • ${sp.badges.map(b => b.text).join(' • ')}` : '';
+        setText('t1-heading-date', `${curDay.monthEn} ${curDay.dayOfMonth}, 2027 (${curDay.dowEn} / ${curDay.dowMm})${markSuffix}`);
+        setText('t1-custom-date', `${curDay.monthEn} ${curDay.dayOfMonth}, 2027`);
+
+        const kokoRows = buildPersonRows('koko', curDay, effectiveMode, sp);
+        const mayRows = buildPersonRows('may', curDay, effectiveMode, sp);
+
+        const kokoDone = kokoRows.filter(r => r.checked).length;
+        const kokoPct = kokoRows.length > 0 ? Math.round((kokoDone / kokoRows.length) * 100) : 0;
+        setText('t1-koko-progress-text', `${kokoDone} / ${kokoRows.length} (${kokoPct}%)`);
+        const kokoBar = document.getElementById('t1-koko-progress-bar');
+        if (kokoBar) kokoBar.style.width = `${kokoPct}%`;
+        setText('t1-koko-badge-count', `${kokoDone}/${kokoRows.length}`);
+
+        const mayDone = mayRows.filter(r => r.checked).length;
+        const mayPct = mayRows.length > 0 ? Math.round((mayDone / mayRows.length) * 100) : 0;
+        setText('t1-may-progress-text', `${mayDone} / ${mayRows.length} (${mayPct}%)`);
+        const mayBar = document.getElementById('t1-may-progress-bar');
+        if (mayBar) mayBar.style.width = `${mayPct}%`;
+        setText('t1-may-badge-count', `${mayDone}/${mayRows.length}`);
+
+        setHtml('t1-koko-schedule-list', kokoRows.map(r => renderPersonRowHtml('koko', r)).join(''));
+        setHtml('t1-may-schedule-list', mayRows.map(r => renderPersonRowHtml('may', r)).join(''));
+      } catch (e) {
+        // Safe fallback
+      }
+    }
+
+    function toggleScheduleRow(person, rowId, isCustom) {
+      try {
+        const curDay = getCurrentDay();
+        if (person === 'koko') {
+          if (!curDay.kokoChecks) curDay.kokoChecks = {};
+          if (!Array.isArray(curDay.kokoCustomItems)) curDay.kokoCustomItems = [];
+          if (isCustom) {
+            const found = curDay.kokoCustomItems.find(c => c.id === rowId);
+            if (found) found.checked = !found.checked;
+          } else {
+            curDay.kokoChecks[rowId] = !curDay.kokoChecks[rowId];
+          }
+        } else {
+          if (!curDay.mayChecks) curDay.mayChecks = {};
+          if (!Array.isArray(curDay.mayCustomItems)) curDay.mayCustomItems = [];
+          if (isCustom) {
+            const found = curDay.mayCustomItems.find(c => c.id === rowId);
+            if (found) found.checked = !found.checked;
+          } else {
+            curDay.mayChecks[rowId] = !curDay.mayChecks[rowId];
+          }
+        }
+        persistState();
+        renderTab1Schedule();
+      } catch (e) {
+        showToast('Checklist ပြင်မရပါ', '⚠️');
+      }
+    }
+
+    function setAllDayTasks(checkedVal) {
+      try {
+        const curDay = getCurrentDay();
+        const effectiveMode = resolveScheduleMode(curDay);
+        const sp = getSpecialDateInfo(curDay.monthIdx, curDay.dayOfMonth);
+
+        const applyForPerson = (person) => {
+          const isKoko = person === 'koko';
+          const baseList = isKoko
+            ? (KOKO_SCHEDULE_TEMPLATES[effectiveMode] || KOKO_SCHEDULE_TEMPLATES.weekday)
+            : (MAY_SCHEDULE_TEMPLATES[effectiveMode] || MAY_SCHEDULE_TEMPLATES.weekday);
+          if (isKoko && !curDay.kokoChecks) curDay.kokoChecks = {};
+          if (!isKoko && !curDay.mayChecks) curDay.mayChecks = {};
+          const checksObj = isKoko ? curDay.kokoChecks : curDay.mayChecks;
+          const customList = isKoko ? (curDay.kokoCustomItems || []) : (curDay.mayCustomItems || []);
+
+          if (isKoko && sp.isKokoBday) checksObj['sp_koko_bday'] = checkedVal;
+          if (!isKoko && sp.isMayBday) checksObj['sp_may_bday'] = checkedVal;
+          if (sp.isAnniversary) checksObj['sp_anniv'] = checkedVal;
+
+          baseList.forEach(item => { checksObj[item.id] = checkedVal; });
+          customList.forEach(c => { c.checked = checkedVal; });
+        };
+
+        if (state.personFilter === 'koko' || state.personFilter === 'both') applyForPerson('koko');
+        if (state.personFilter === 'may' || state.personFilter === 'both') applyForPerson('may');
+
+        persistState();
+        renderTab1Schedule();
+        showToast(checkedVal ? 'Checklist အကုန် ပြီးမြောက်ပါပြီ!' : 'အမှန်ခြစ်များ ဖြုတ်ပြီးပါပြီ', '✅');
+      } catch (e) {
+        showToast('ပြင်ဆင်မရပါ', '⚠️');
+      }
+    }
+
+    function addCustomScheduleItem(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      try {
+        const personEl = document.getElementById('custom-item-person');
+        const timeEl = document.getElementById('custom-item-time');
+        const titleEl = document.getElementById('custom-item-title');
+        if (!titleEl) return;
+        const title = titleEl.value.trim();
+        if (!title) return;
+
+        const person = (personEl && personEl.value === 'may') ? 'may' : 'koko';
+        const curDay = getCurrentDay();
+        if (!Array.isArray(curDay.kokoCustomItems)) curDay.kokoCustomItems = [];
+        if (!Array.isArray(curDay.mayCustomItems)) curDay.mayCustomItems = [];
+        const targetArr = person === 'koko' ? curDay.kokoCustomItems : curDay.mayCustomItems;
+        targetArr.push({
+          id: 'c-' + person + '-' + Date.now(),
+          time: (timeEl && timeEl.value.trim()) ? timeEl.value.trim() : 'Anytime',
+          title,
+          checked: false
+        });
+        if (timeEl) timeEl.value = '';
+        titleEl.value = '';
+        persistState();
+        renderTab1Schedule();
+        showToast(`${person === 'koko' ? 'ကိုကို့' : 'မေ့'} Checklist ထဲ ထည့်ပြီးပါပြီ`, '➕');
+      } catch (err) {
+        showToast('Custom Item ထည့်မရပါ', '⚠️');
+      }
+    }
+
+    function removeCustomScheduleItem(person, itemId) {
+      try {
+        const curDay = getCurrentDay();
+        if (person === 'koko') {
+          curDay.kokoCustomItems = (curDay.kokoCustomItems || []).filter(c => c.id !== itemId);
+        } else {
+          curDay.mayCustomItems = (curDay.mayCustomItems || []).filter(c => c.id !== itemId);
+        }
+        persistState();
+        renderTab1Schedule();
+        showToast('Custom Item ဖျက်ပြီးပါပြီ', '🗑️');
+      } catch (e) {
+        showToast('ဖျက်မရပါ', '⚠️');
+      }
+    }
+
+    function getFilteredSavingsDays() {
+      const allDays = getSortedDays();
+      if (state.savingsFilterMode === 'all365') return allDays;
+      if (state.savingsFilterMode === 'special') {
+        return allDays.filter(d => getSpecialDateInfo(d.monthIdx, d.dayOfMonth).badges.length > 0);
+      }
+      return allDays.filter(d => d.monthIdx === state.activeMonthIdx);
+    }
+
+    function renderSpecialBadgesHtml(dayObj) {
+      const sp = getSpecialDateInfo(dayObj.monthIdx, dayObj.dayOfMonth);
+      return sp.badges.map(b =>
+        `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md num ${b.cls}">${b.text}</span>`
+      ).join('');
+    }
+
+    function renderTab2Savings() {
+      try {
+        const allDays = getSortedDays();
+        const mIdx = state.activeMonthIdx;
+        const mMeta = MONTHS_2027[mIdx] || MONTHS_2027[0];
+
+        const totalKoko365 = allDays.reduce((s, d) => s + (d.kokoSaved ? Number(d.kokoActual || 0) : 0), 0);
+        const totalMay365 = allDays.reduce((s, d) => s + (d.maySaved ? Number(d.mayActual || 0) : 0), 0);
+        const totalPresave365 = MONTHS_2027.reduce((s, m) => {
+          const entry = state.mayMonthlyPresave[m.idx];
+          return s + (entry && entry.saved ? Number(entry.amount || 0) : 0);
+        }, 0);
+
+        setText('sav-pill-koko-total', `${fmtMMK(totalKoko365)} • ကိုကို (365d)`);
+        setText('sav-pill-may-total', `${fmtMMK(totalMay365 + totalPresave365)} • မေ (Daily + 100k/mo)`);
+        setText('sav-pill-both-total', `${fmtMMK(totalKoko365 + totalMay365 + totalPresave365)} • နှစ်ယောက်ပေါင်း`);
+
+        const viewConfigs = [
+          { key: 'koko', active: 'bg-indigo-600 text-white border-indigo-300 shadow-md' },
+          { key: 'may', active: 'bg-rose-600 text-white border-rose-300 shadow-md' },
+          { key: 'combined', active: 'bg-emerald-600 text-white border-emerald-300 shadow-md' }
+        ];
+        viewConfigs.forEach(v => {
+          const btn = document.getElementById(`sav-view-${v.key}`);
+          if (!btn) return;
+          btn.className = state.savingsView === v.key
+            ? `p-3 rounded-2xl border text-left transition cursor-pointer ${v.active}`
+            : 'p-3 rounded-2xl border text-left transition cursor-pointer bg-obsidian text-slate-200 border-rim hover:border-slate-600';
+        });
+
+        ['month', 'special', 'all365'].forEach(fm => {
+          const btn = document.getElementById(`sav-filter-${fm}`);
+          if (!btn) return;
+          btn.className = state.savingsFilterMode === fm
+            ? 'text-[11px] font-bold px-2.5 py-1 rounded-xl border transition cursor-pointer bg-indigo-600 text-white border-indigo-400'
+            : 'text-[11px] font-bold px-2.5 py-1 rounded-xl border transition cursor-pointer bg-obsidian text-slate-300 border-rim hover:bg-slate-800';
+        });
+
+        setHtml('t2-month-tabs', MONTHS_2027.map(m => {
+          const list = allDays.filter(d => d.monthIdx === m.idx);
+          const sum = list.reduce((acc, d) =>
+            acc + (d.kokoSaved ? Number(d.kokoActual || 0) : 0) + (d.maySaved ? Number(d.mayActual || 0) : 0), 0);
+          const active = state.savingsFilterMode === 'month' && m.idx === mIdx;
+          let mark = '';
+          if (m.idx === 4) mark = '🎂';
+          else if (m.idx === 7) mark = '🌸';
+          else if ([2, 3, 9, 10].includes(m.idx)) mark = '🩺';
+          return `
+            <button type="button" onclick="selectSavingsMonth(${m.idx})"
+              class="p-2 rounded-xl border text-left transition cursor-pointer ${
+                active
+                  ? 'bg-indigo-600 text-white border-indigo-400'
+                  : 'bg-obsidian text-slate-200 border-rim hover:border-indigo-400/50'
+              }">
+              <div class="flex items-center justify-between text-[11px] font-bold">
+                <span>${m.mm} ${mark}</span>
+                <span class="num opacity-75">${m.en}</span>
+              </div>
+              <div class="text-[10px] font-extrabold num mt-0.5 truncate ${active ? 'text-amber-200' : 'text-emerald-400'}">
+                ${fmtNum(sum)}
+              </div>
+            </button>
+          `;
+        }).join(''));
+
+        const preEl = document.getElementById('koko-pre-target-input');
+        const onbEl = document.getElementById('koko-onboard-target-input');
+        const startEl = document.getElementById('koko-onboard-start-input');
+        if (preEl) preEl.value = state.shipConfig.preShipTarget;
+        if (onbEl) onbEl.value = state.shipConfig.onboardShipTarget;
+        if (startEl) startEl.value = state.shipConfig.onboardStartDate || '';
+
+        const modeToggle = document.getElementById('koko-mode-toggle-btn');
+        if (modeToggle) {
+          if (state.shipConfig.shipPhase === 'onboard_ship') {
+            modeToggle.className = 'mt-1 text-xs font-extrabold px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer transition text-center';
+            modeToggle.textContent = `🚢 Onboard (${fmtNum(state.shipConfig.onboardShipTarget)}/d)`;
+          } else {
+            modeToggle.className = 'mt-1 text-xs font-extrabold px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer transition text-center';
+            modeToggle.textContent = `⏳ Pre-Ship (${fmtNum(state.shipConfig.preShipTarget)}+/d)`;
+          }
+        }
+
+        const ms = state.mayMonthlyPresave[mIdx] || { amount: 100000, saved: false };
+        setText('may-presave-month-label', `${mMeta.en} (${mMeta.mm})`);
+        const msAmtEl = document.getElementById('may-presave-amt-input');
+        const msChkEl = document.getElementById('may-presave-chk');
+        if (msAmtEl) msAmtEl.value = ms.amount;
+        if (msChkEl) msChkEl.checked = Boolean(ms.saved);
+        setText('may-presave-chk-label', ms.saved ? '✅ ဖယ်ပြီး' : '၁၀၀k ဖယ်ရန်');
+        setText('may-presave-year-total-badge', `${fmtMMK(totalPresave365)} / 1,200,000 MMK (2027)`);
+
+        const filteredDays = getFilteredSavingsDays();
+
+        const pKoko = document.getElementById('t2-panel-koko');
+        const pMay = document.getElementById('t2-panel-may');
+        const pComb = document.getElementById('t2-panel-combined');
+        if (pKoko) pKoko.classList.toggle('hidden', state.savingsView !== 'koko');
+        if (pMay) pMay.classList.toggle('hidden', state.savingsView !== 'may');
+        if (pComb) pComb.classList.toggle('hidden', state.savingsView !== 'combined');
+
+        if (state.savingsView === 'koko') {
+          const kSum = filteredDays.reduce((s, d) => s + (d.kokoSaved ? Number(d.kokoActual || 0) : 0), 0);
+          const kTgtSum = filteredDays.reduce((s, d) => s + Number(d.kokoTarget || 1500), 0);
+          setText('t2-koko-view-kpi', `Saved: ${fmtMMK(kSum)} • Diff: ${kSum - kTgtSum >= 0 ? '+' : ''}${fmtNum(kSum - kTgtSum)}`);
+
+          setHtml('t2-koko-rows', filteredDays.map(d => {
+            const amt = Number(d.kokoActual || 0);
+            const tgt = Number(d.kokoTarget || 1500);
+            const diff = amt - tgt;
+            const isOnboardDay = state.shipConfig.shipPhase === 'onboard_ship' && (!state.shipConfig.onboardStartDate || d.id >= state.shipConfig.onboardStartDate);
+            return `
+              <div class="bg-surfaceElev rounded-2xl p-3 border ${d.kokoSaved ? 'border-emerald-500/40' : 'border-rim'} space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-extrabold bg-indigo-600 text-white px-2 py-0.5 rounded-lg num">Day ${d.dayNum}</span>
+                    <span class="text-xs font-extrabold text-white num">${d.monthEn} ${d.dayOfMonth}, 2027 (${d.dowEn})</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md num ${isOnboardDay ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/35' : 'bg-indigo-500/15 text-indigo-200 border border-indigo-400/25'}">
+                      ${isOnboardDay ? '🚢 Onboard' : '⏳ Pre-Ship'} • Target ${fmtNum(tgt)}
+                    </span>
+                    ${renderSpecialBadgesHtml(d)}
+                  </div>
+
+                  <label class="inline-flex items-center gap-1.5 bg-obsidian px-2.5 py-1 rounded-xl border border-rim cursor-pointer select-none">
+                    <input type="checkbox" ${d.kokoSaved ? 'checked' : ''} onchange="toggleSaveCheck('${d.id}', 'koko')"
+                      class="w-4 h-4 rounded text-indigo-500 cursor-pointer" />
+                    <span class="text-xs font-bold ${d.kokoSaved ? 'text-emerald-300' : 'text-slate-400'}">Saved</span>
+                  </label>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-1">
+                    <input type="number" step="100" min="0" value="${amt}"
+                      onchange="setSaveInput('${d.id}', 'koko', this.value)"
+                      class="w-36 bg-obsidian text-white border border-rim rounded-xl px-3 py-1.5 text-sm font-extrabold num focus:outline-none focus:border-indigo-400" />
+                    <span class="text-xs font-bold num px-2.5 py-1 rounded-lg ${diff >= 0 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-200'}">
+                      ${diff >= 0 ? '+' : ''}${fmtNum(diff)}
+                    </span>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-1 num">
+                    <button type="button" onclick="adjustSave('${d.id}', 'koko', -500)" class="text-[11px] font-bold bg-obsidian hover:bg-slate-800 text-slate-200 border border-rim px-2 py-1 rounded-lg cursor-pointer">-500</button>
+                    <button type="button" onclick="adjustSave('${d.id}', 'koko', -200)" class="text-[11px] font-bold bg-obsidian hover:bg-slate-800 text-slate-200 border border-rim px-2 py-1 rounded-lg cursor-pointer">-200</button>
+                    <button type="button" onclick="adjustSave('${d.id}', 'koko', 200)" class="text-[11px] font-bold bg-obsidian hover:bg-indigo-950 text-indigo-300 border border-indigo-500/30 px-2 py-1 rounded-lg cursor-pointer">+200</button>
+                    <button type="button" onclick="adjustSave('${d.id}', 'koko', 300)" class="text-[11px] font-bold bg-obsidian hover:bg-indigo-950 text-indigo-300 border border-indigo-500/30 px-2 py-1 rounded-lg cursor-pointer">+300</button>
+                    <button type="button" onclick="adjustSave('${d.id}', 'koko', 500)" class="text-[11px] font-bold bg-obsidian hover:bg-indigo-950 text-indigo-300 border border-indigo-500/30 px-2 py-1 rounded-lg cursor-pointer">+500</button>
+                    <button type="button" onclick="resetSingleSave('${d.id}', 'koko')" class="text-[10px] font-bold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 px-2 py-1 rounded-lg cursor-pointer">Reset ${fmtNum(tgt)}</button>
+                  </div>
+                </div>
+
+                <input type="text" value="${escapeAttr(d.note)}"
+                  onchange="updateDayNote('${d.id}', this.value)"
+                  placeholder="📝 ကိုကို့ မှတ်ချက် (ဥပမာ - လက်ဖက်ရည်ဆိုင် မထိုင်ဖြစ်၊ ကြိုပို့ ၁,၀၀၀...)..."
+                  class="w-full text-xs bg-obsidian text-slate-200 border border-rim rounded-xl px-3 py-1.5 focus:outline-none focus:border-indigo-400" />
+              </div>
+            `;
+          }).join(''));
+        }
+
+        if (state.savingsView === 'may') {
+          const mSum = filteredDays.reduce((s, d) => s + (d.maySaved ? Number(d.mayActual || 0) : 0), 0);
+          const mTgtSum = filteredDays.reduce((s, d) => s + Number(d.mayTarget || 3000), 0);
+          setText('t2-may-view-kpi', `Saved: ${fmtMMK(mSum)} • Diff: ${mSum - mTgtSum >= 0 ? '+' : ''}${fmtNum(mSum - mTgtSum)}`);
+
+          setHtml('t2-may-rows', filteredDays.map(d => {
+            const amt = Number(d.mayActual || 0);
+            const tgt = Number(d.mayTarget || 3000);
+            const diff = amt - tgt;
+            return `
+              <div class="bg-surfaceElev rounded-2xl p-3 border ${d.maySaved ? 'border-emerald-500/40' : 'border-rim'} space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-extrabold bg-rose-600 text-white px-2 py-0.5 rounded-lg num">Day ${d.dayNum}</span>
+                    <span class="text-xs font-extrabold text-white num">${d.monthEn} ${d.dayOfMonth}, 2027 (${d.dowEn})</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-200 border border-rose-400/25 num">
+                      Target ${fmtNum(tgt)} (${d.isWeekend ? 'Weekend' : 'Weekday'})
+                    </span>
+                    ${renderSpecialBadgesHtml(d)}
+                  </div>
+
+                  <label class="inline-flex items-center gap-1.5 bg-obsidian px-2.5 py-1 rounded-xl border border-rim cursor-pointer select-none">
+                    <input type="checkbox" ${d.maySaved ? 'checked' : ''} onchange="toggleSaveCheck('${d.id}', 'may')"
+                      class="w-4 h-4 rounded text-rose-500 cursor-pointer" />
+                    <span class="text-xs font-bold ${d.maySaved ? 'text-emerald-300' : 'text-slate-400'}">Saved</span>
+                  </label>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-1">
+                    <input type="number" step="500" min="0" value="${amt}"
+                      onchange="setSaveInput('${d.id}', 'may', this.value)"
+                      class="w-36 bg-obsidian text-white border border-rim rounded-xl px-3 py-1.5 text-sm font-extrabold num focus:outline-none focus:border-rose-400" />
+                    <span class="text-xs font-bold num px-2.5 py-1 rounded-lg ${diff >= 0 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-200'}">
+                      ${diff >= 0 ? '+' : ''}${fmtNum(diff)}
+                    </span>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-1 num">
+                    <button type="button" onclick="adjustSave('${d.id}', 'may', -500)" class="text-[11px] font-bold bg-obsidian hover:bg-slate-800 text-slate-200 border border-rim px-2 py-1 rounded-lg cursor-pointer">-500</button>
+                    <button type="button" onclick="adjustSave('${d.id}', 'may', -200)" class="text-[11px] font-bold bg-obsidian hover:bg-slate-800 text-slate-200 border border-rim px-2 py-1 rounded-lg cursor-pointer">-200</button>
+                    <button type="button" onclick="adjustSave('${d.id}', 'may', 200)" class="text-[11px] font-bold bg-obsidian hover:bg-rose-950 text-rose-300 border border-rose-500/30 px-2 py-1 rounded-lg cursor-pointer">+200</button>
+                    <button type="button" onclick="adjustSave('${d.id}', 'may', 300)" class="text-[11px] font-bold bg-obsidian hover:bg-rose-950 text-rose-300 border border-rose-500/30 px-2 py-1 rounded-lg cursor-pointer">+300</button>
+                    <button type="button" onclick="adjustSave('${d.id}', 'may', 500)" class="text-[11px] font-bold bg-obsidian hover:bg-rose-950 text-rose-300 border border-rose-500/30 px-2 py-1 rounded-lg cursor-pointer">+500</button>
+                    <button type="button" onclick="resetSingleSave('${d.id}', 'may')" class="text-[10px] font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 px-2 py-1 rounded-lg cursor-pointer">Reset ${fmtNum(tgt)}</button>
+                  </div>
+                </div>
+
+                <input type="text" value="${escapeAttr(d.note)}"
+                  onchange="updateDayNote('${d.id}', this.value)"
+                  placeholder="📝 မေ့ မှတ်ချက် (ဥပမာ - ထမင်းဘူးထည့်သွား၊ ရုံး/Training မှတ်စု)..."
+                  class="w-full text-xs bg-obsidian text-slate-200 border border-rim rounded-xl px-3 py-1.5 focus:outline-none focus:border-rose-400" />
+              </div>
+            `;
+          }).join(''));
+        }
+
+        if (state.savingsView === 'combined') {
+          const fKoko = filteredDays.reduce((s, d) => s + (d.kokoSaved ? Number(d.kokoActual || 0) : 0), 0);
+          const fMay = filteredDays.reduce((s, d) => s + (d.maySaved ? Number(d.mayActual || 0) : 0), 0);
+          setHtml('t2-combined-kpis', `
+            <div class="p-3.5 rounded-2xl bg-surfaceElev border border-indigo-500/30">
+              <div class="text-xs font-bold text-indigo-300">⚓ ကိုကို့ စုငွေ (Filtered)</div>
+              <div class="text-lg font-extrabold text-white num mt-0.5">${fmtMMK(fKoko)}</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-surfaceElev border border-rose-500/30">
+              <div class="text-xs font-bold text-rose-300">🌸 မေ့ နေ့စဉ်စုငွေ (Filtered)</div>
+              <div class="text-lg font-extrabold text-white num mt-0.5">${fmtMMK(fMay)}</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-surfaceElev border border-emerald-500/30">
+              <div class="text-xs font-bold text-emerald-300">🤝 နှစ်ယောက်ပေါင်း (Filtered)</div>
+              <div class="text-lg font-extrabold text-emerald-300 num mt-0.5">${fmtMMK(fKoko + fMay)}</div>
+            </div>
+          `);
+
+          setHtml('t2-combined-rows', filteredDays.map(d => {
+            const kVal = d.kokoSaved ? Number(d.kokoActual || 0) : 0;
+            const mVal = d.maySaved ? Number(d.mayActual || 0) : 0;
+            return `
+              <div class="bg-surfaceElev rounded-2xl p-3 border border-rim flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[11px] font-extrabold bg-indigo-600 text-white px-2 py-0.5 rounded-lg num">Day ${d.dayNum}</span>
+                  <span class="text-xs font-extrabold text-white num">${d.monthEn} ${d.dayOfMonth}, 2027 (${d.dowEn})</span>
+                  ${renderSpecialBadgesHtml(d)}
+                  ${d.note ? `<span class="text-[11px] text-slate-400">• ${escapeAttr(d.note)}</span>` : ''}
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-xs font-extrabold num shrink-0">
+                  <span class="text-indigo-300">⚓ ${fmtNum(kVal)}</span>
+                  <span class="text-rose-300">🌸 ${fmtNum(mVal)}</span>
+                  <span class="text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-lg">${fmtMMK(kVal + mVal)}</span>
+                </div>
+              </div>
+            `;
+          }).join(''));
+        }
+
+        setHtml('t2-yearly-months-grid', MONTHS_2027.map(m => {
+          const list = allDays.filter(d => d.monthIdx === m.idx);
+          const kSum = list.reduce((s, d) => s + (d.kokoSaved ? Number(d.kokoActual || 0) : 0), 0);
+          const mSum = list.reduce((s, d) => s + (d.maySaved ? Number(d.mayActual || 0) : 0), 0);
+          const preSaved = state.mayMonthlyPresave[m.idx]?.saved ? Number(state.mayMonthlyPresave[m.idx]?.amount || 0) : 0;
+          let badge = '';
+          if (m.idx === 4) badge = '🎂 မေ ၃';
+          else if (m.idx === 7) badge = '🌸 ဩဂုတ် ၁';
+          else if ([2, 3, 9, 10].includes(m.idx)) badge = '🩺 Checkup';
+          return `
+            <button type="button" onclick="selectSavingsMonth(${m.idx})"
+              class="p-3 rounded-2xl border text-left transition cursor-pointer ${
+                m.idx === mIdx ? 'bg-indigo-950/50 border-indigo-400' : 'bg-obsidian/80 border-rim hover:border-indigo-400/40'
+              }">
+              <div class="flex items-center justify-between text-xs font-extrabold text-white">
+                <span>${m.en} (${m.mm})</span>
+                <span class="text-[10px] text-amber-300 num">${badge || (m.days + 'd')}</span>
+              </div>
+              <div class="text-sm font-extrabold text-emerald-300 num mt-1">${fmtMMK(kSum + mSum + preSaved)}</div>
+              <div class="text-[10px] text-slate-400 num mt-0.5">ကိုကို ${fmtNum(kSum)} • မေ ${fmtNum(mSum + preSaved)}</div>
+            </button>
+          `;
+        }).join(''));
+      } catch (e) {
+        // Safe fallback
+      }
+    }
+
+    function selectSavingsMonth(mIdx) {
+      try {
+        const idx = Number(mIdx);
+        if (!Number.isInteger(idx) || idx < 0 || idx > 11) return;
+        state.activeMonthIdx = idx;
+        state.savingsFilterMode = 'month';
+        const firstDay = getSortedDays().find(d => d.monthIdx === idx);
+        if (firstDay) state.selectedDayId = firstDay.id;
+        persistState();
+        renderAll();
+      } catch (e) {
+        showToast('လ ရွေးမရပါ', '⚠️');
+      }
+    }
+
+    function setSavingsViewMonthStatus(flag) {
+      try {
+        const mIdx = state.activeMonthIdx;
+        getSortedDays().forEach(d => {
+          if (d.monthIdx === mIdx) {
+            if (state.savingsView === 'koko') d.kokoSaved = Boolean(flag);
+            else if (state.savingsView === 'may') d.maySaved = Boolean(flag);
+            else {
+              d.kokoSaved = Boolean(flag);
+              d.maySaved = Boolean(flag);
+            }
+          }
+        });
+        persistState();
+        renderHeaderAndMetrics();
+        renderTab2Savings();
+        showToast(`${MONTHS_2027[mIdx].en} စုငွေမှတ်တမ်း ပြင်ဆင်ပြီးပါပြီ`, '💰');
+      } catch (e) {
+        showToast('စုငွေမှတ်တမ်း ပြင်မရပါ', '⚠️');
+      }
+    }
+
+    function toggleSaveCheck(dayId, who) {
+      try {
+        const d = state.days[dayId];
+        if (!d) return;
+        if (who === 'koko') d.kokoSaved = !d.kokoSaved;
+        else d.maySaved = !d.maySaved;
+        persistState();
+        renderHeaderAndMetrics();
+        renderTab2Savings();
+      } catch (e) {
+        showToast('ပြင်မရပါ', '⚠️');
+      }
+    }
+
+    function setSaveInput(dayId, who, rawVal) {
+      try {
+        const d = state.days[dayId];
+        if (!d) return;
+        const val = Math.max(0, Math.round(Number(rawVal) || 0));
+        if (who === 'koko') {
+          d.kokoActual = val;
+          if (val > 0) d.kokoSaved = true;
+        } else {
+          d.mayActual = val;
+          if (val > 0) d.maySaved = true;
+        }
+        persistState();
+        renderHeaderAndMetrics();
+        renderTab2Savings();
+      } catch (e) {
+        showToast('ပမာဏ ပြင်မရပါ', '⚠️');
+      }
+    }
+
+    function adjustSave(dayId, who, delta) {
+      try {
+        const d = state.days[dayId];
+        if (!d) return;
+        if (who === 'koko') {
+          d.kokoActual = Math.max(0, Number(d.kokoActual || 0) + Number(delta || 0));
+          if (d.kokoActual > 0) d.kokoSaved = true;
+        } else {
+          d.mayActual = Math.max(0, Number(d.mayActual || 0) + Number(delta || 0));
+          if (d.mayActual > 0) d.maySaved = true;
+        }
+        persistState();
+        renderHeaderAndMetrics();
+        renderTab2Savings();
+      } catch (e) {
+        showToast('ပမာဏ ညှိမရပါ', '⚠️');
+      }
+    }
+
+    function resetSingleSave(dayId, who) {
+      try {
+        const d = state.days[dayId];
+        if (!d) return;
+        if (who === 'koko') d.kokoActual = Number(d.kokoTarget || 1500);
+        else d.mayActual = Number(d.mayTarget || 3000);
+        persistState();
+        renderHeaderAndMetrics();
+        renderTab2Savings();
+      } catch (e) {
+        showToast('Reset လုပ်မရပါ', '⚠️');
+      }
+    }
+
+    function updateDayNote(dayId, txt) {
+      try {
+        const d = state.days[dayId];
+        if (!d) return;
+        d.note = String(txt || '').trim();
+        persistState();
+        showToast('Note သိမ်းဆည်းပြီးပါပြီ', '📝');
+      } catch (e) {
+        showToast('Note သိမ်းဆည်းမရပါ', '⚠️');
+      }
+    }
+
+    function composeViberSummary() {
+      const allDays = getSortedDays();
+      const kokoYear = allDays.reduce((s, d) => s + (d.kokoSaved ? Number(d.kokoActual || 0) : 0), 0);
+      const mayYear = allDays.reduce((s, d) => s + (d.maySaved ? Number(d.mayActual || 0) : 0), 0);
+      const presaveYear = MONTHS_2027.reduce((s, m) => {
+        const entry = state.mayMonthlyPresave[m.idx];
+        return s + (entry && entry.saved ? Number(entry.amount || 0) : 0);
+      }, 0);
+      const yearSum = kokoYear + mayYear + presaveYear;
+      const threeYrSum = yearSum * 3;
+      const emTotal = Number(state.emergencyFund.healthBalance || 0) + Number(state.emergencyFund.goodsBalance || 0);
+      const extraTotal = state.extraExpenses.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const medMonth = MONTHS_2027[Number(state.medicalCheckup.selectedMonthIdx || 2)] || MONTHS_2027[2];
+
+      let out = `💍 2027 Better Us & Better Me (2027–2029)\n`;
+      out += `ကိုကို (28→30 • 3.5.1999) & မေ (25→27 • 1.8.2002) • Streak: ${state.streak}d 🔥\n`;
+      out += `🌟 Special Dates: 🎂 မေ ၃ (ကိုကို့မွေးနေ့) • 🌸 ဩဂုတ် ၁ (မေ့မွေးနေ့) • 💞 လစဉ် ၈ ရက် (Anniversary)\n\n`;
+      out += `💰 Savings & Funds:\n`;
+      out += `• ကိုကို့ စုငွေ (2027): ${fmtMMK(kokoYear)}\n`;
+      out += `• မေ့ နေ့စဉ်စုငွေ + လစဉ်ကြိုဖယ်စု (2027): ${fmtMMK(mayYear + presaveYear)}\n`;
+      out += `• နှစ်ယောက်ပေါင်း (2027): ${fmtMMK(yearSum)}\n`;
+      out += `• 3-Year Projected (2027–2029): ${fmtMMK(threeYrSum)}\n`;
+      out += `• အရေးပေါ်ရန်ပုံငွေ (ကျန်းမာရေး + ကုန်ပစ္စည်း): ${fmtMMK(emTotal)}\n`;
+      out += `• Medical Checkup: ${medMonth.en} (${medMonth.mm}) • ဘတ်ဂျက် ${fmtMMK(state.medicalCheckup.budget)}\n`;
+      out += `• အပိုကုန်ကျစရိတ်: ${fmtMMK(extraTotal)} • Penalty Log: ${state.penalties.length} ကြိမ်\n\n`;
+      out += `🌸 မေ့ Roadmap Checklist:\n`;
+      ROADMAP_CHECKLISTS.may.forEach(item => {
+        out += `${state.roadmapChecks.may[item.id] ? '✅' : '⬜'} ${item.text}\n`;
+      });
+      out += `\n💍 လက်ထပ်ပြင်ဆင်မှု Checklist (2027–2029):\n`;
+      ROADMAP_CHECKLISTS.marriage.forEach(item => {
+        out += `${state.roadmapChecks.marriage[item.id] ? '✅' : '⬜'} ${item.text}\n`;
+      });
+      return out.trim();
+    }
+
+    function copyViberMessengerSummary() {
+      try {
+        copyToClipboard(composeViberSummary(), 'Viber / Messenger စာသား Copy ကူးပြီးပါပြီ! 💌');
+      } catch (e) {
+        showToast('Copy ကူးမရပါ', '⚠️');
+      }
+    }
+
+    function renderTab3Roadmap() {
+      try {
+        const em = state.emergencyFund || {};
+        const hBal = Number(em.healthBalance || 0);
+        const hTgt = Number(em.healthTarget || 0);
+        const gBal = Number(em.goodsBalance || 0);
+        const gTgt = Number(em.goodsTarget || 0);
+        const hPct = hTgt > 0 ? Math.min(100, Math.round((hBal / hTgt) * 100)) : 0;
+        const gPct = gTgt > 0 ? Math.min(100, Math.round((gBal / gTgt) * 100)) : 0;
+
+        setText('emergency-total-badge', `Total Reserve: ${fmtMMK(hBal + gBal)}`);
+        setText('em-health-balance', fmtMMK(hBal));
+        const hTgtEl = document.getElementById('em-health-target');
+        if (hTgtEl) hTgtEl.value = hTgt;
+        setText('em-health-pct', `${hPct}%`);
+
+        setText('em-goods-balance', fmtMMK(gBal));
+        const gTgtEl = document.getElementById('em-goods-target');
+        if (gTgtEl) gTgtEl.value = gTgt;
+        setText('em-goods-pct', `${gPct}%`);
+
+        const win = state.medicalCheckup.window || 'mar_apr';
+        const marBtn = document.getElementById('med-win-mar_apr');
+        const octBtn = document.getElementById('med-win-oct_nov');
+        if (marBtn) {
+          marBtn.className = win === 'mar_apr'
+            ? 'text-xs font-bold px-3 py-2 rounded-xl border transition cursor-pointer bg-emerald-600 text-white border-emerald-300'
+            : 'text-xs font-bold px-3 py-2 rounded-xl border transition cursor-pointer bg-obsidian text-slate-300 border-rim hover:bg-slate-800';
+        }
+        if (octBtn) {
+          octBtn.className = win === 'oct_nov'
+            ? 'text-xs font-bold px-3 py-2 rounded-xl border transition cursor-pointer bg-amber-500 text-slate-950 border-amber-300'
+            : 'text-xs font-bold px-3 py-2 rounded-xl border transition cursor-pointer bg-obsidian text-slate-300 border-rim hover:bg-slate-800';
+        }
+
+        const medSel = document.getElementById('medical-month-select');
+        if (medSel) {
+          medSel.innerHTML = MONTHS_2027.map(m => {
+            const rec = (m.idx === 2 || m.idx === 3) ? ' ★ Mar–Apr' : (m.idx === 9 || m.idx === 10) ? ' ★ Oct–Nov' : '';
+            return `<option value="${m.idx}" ${Number(state.medicalCheckup.selectedMonthIdx) === m.idx ? 'selected' : ''}>${m.en} (${m.mm})${rec}</option>`;
+          }).join('');
+        }
+        const medBudgetEl = document.getElementById('medical-budget-input');
+        const medNoteEl = document.getElementById('medical-note-input');
+        if (medBudgetEl) medBudgetEl.value = state.medicalCheckup.budget;
+        if (medNoteEl) medNoteEl.value = state.medicalCheckup.note || '';
+
+        const medDoneCount = MEDICAL_CHECKLIST_ITEMS.filter(c => Boolean(state.medicalCheckup.checks[c.id])).length;
+        setText('medical-checklist-badge', `${medDoneCount}/${MEDICAL_CHECKLIST_ITEMS.length}`);
+        setHtml('medical-checklist-items', MEDICAL_CHECKLIST_ITEMS.map(item => {
+          const checked = Boolean(state.medicalCheckup.checks[item.id]);
+          return `
+            <label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer select-none transition ${
+              checked ? 'bg-emerald-950/20 border-emerald-500/40' : 'bg-obsidian border-rim hover:border-emerald-400/40'
+            }">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleMedicalCheckItem('${item.id}')"
+                class="mt-1 w-4 h-4 rounded text-emerald-500 cursor-pointer shrink-0" />
+              <span class="text-xs text-slate-200 leading-relaxed ${checked ? 'line-through text-slate-400' : ''}">${escapeAttr(item.text)}</span>
+            </label>
+          `;
+        }).join(''));
+
+        setText('penalty-count-badge', `Logged: ${state.penalties.length}`);
+        setHtml('penalty-rules-checklist', state.penaltyRules.map(rule => {
+          const checked = Boolean(state.penaltyChecks[rule.id]);
+          return `
+            <label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer select-none transition ${
+              checked ? 'bg-rose-950/25 border-rose-500/40' : 'bg-obsidian border-rim hover:border-rose-400/40'
+            }">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="togglePenaltyRuleCheck('${escapeAttr(rule.id)}')"
+                class="mt-1 w-4 h-4 rounded text-rose-500 cursor-pointer shrink-0" />
+              <span class="text-xs text-slate-200 leading-relaxed ${checked ? 'line-through text-slate-400' : ''}">${escapeAttr(rule.text)}</span>
+            </label>
+          `;
+        }).join(''));
+
+        setHtml('penalty-rule-select', state.penaltyRules.map(r =>
+          `<option value="${escapeAttr(r.text)}">${escapeAttr(r.text.slice(0, 48))}</option>`
+        ).join(''));
+
+        const curDay = getCurrentDay();
+        const pDateEl = document.getElementById('penalty-date');
+        const eDateEl = document.getElementById('extra-exp-date');
+        if (pDateEl && !pDateEl.value) pDateEl.value = curDay.id;
+        if (eDateEl && !eDateEl.value) eDateEl.value = curDay.id;
+
+        if (state.penalties.length === 0) {
+          setHtml('penalty-log-list', `<div class="text-xs text-slate-400 bg-obsidian/60 border border-rim rounded-xl p-3">Plan ပျက်ကွက်မှတ်တမ်း မရှိသေးပါ — ဆက်လက်ထိန်းသိမ်းထားပါ!</div>`);
+        } else {
+          setHtml('penalty-log-list', state.penalties.map(p => `
+            <div class="flex items-center justify-between gap-2 bg-obsidian border border-rose-500/25 rounded-xl px-3 py-2 text-xs">
+              <div class="min-w-0">
+                <span class="font-extrabold text-rose-300 num">${escapeAttr(p.date)}</span>
+                <span class="mx-1.5 text-slate-500">•</span>
+                <span class="font-extrabold ${p.person === 'မေ' ? 'text-rose-300' : 'text-indigo-300'}">[${escapeAttr(p.person)}]</span>
+                <span class="mx-1.5 text-slate-500">•</span>
+                <span class="font-bold text-amber-300">${escapeAttr(p.rule)}</span>
+                <span class="mx-1.5 text-slate-500">—</span>
+                <span class="text-slate-200">${escapeAttr(p.reason)}</span>
+              </div>
+              <button type="button" onclick="removePenaltyLog('${escapeAttr(p.id)}')" class="text-slate-400 hover:text-rose-400 font-bold px-2 py-0.5 cursor-pointer shrink-0">✕</button>
+            </div>
+          `).join(''));
+        }
+
+        const extraTotal = state.extraExpenses.reduce((s, x) => s + Number(x.amount || 0), 0);
+        setText('extra-expenses-total', `Total Extra: ${fmtMMK(extraTotal)}`);
+        if (state.extraExpenses.length === 0) {
+          setHtml('extra-expenses-list', `<div class="text-xs text-slate-400 bg-obsidian/60 border border-rim rounded-xl p-3">အပိုကုန်ကျစရိတ် မှတ်တမ်း မရှိသေးပါ။</div>`);
+        } else {
+          setHtml('extra-expenses-list', state.extraExpenses.map(x => `
+            <div class="flex items-center justify-between gap-2 bg-obsidian border border-amber-500/25 rounded-xl px-3 py-2 text-xs">
+              <div class="min-w-0">
+                <span class="font-extrabold text-amber-300 num">${escapeAttr(x.date)}</span>
+                <span class="mx-1.5 text-slate-500">•</span>
+                <span class="font-extrabold ${x.person === 'မေ' ? 'text-rose-300' : x.person === 'နှစ်ယောက်လုံး' ? 'text-emerald-300' : 'text-indigo-300'}">[${escapeAttr(x.person)}]</span>
+                <span class="mx-1.5 text-slate-500">•</span>
+                <span class="font-bold text-slate-300">${escapeAttr(x.category)}</span>
+                <span class="mx-1.5 text-slate-500">—</span>
+                <span class="text-slate-200">${escapeAttr(x.note)}</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 num">
+                <span class="font-extrabold text-rose-300">${fmtMMK(x.amount)}</span>
+                <button type="button" onclick="removeExtraExpense('${escapeAttr(x.id)}')" class="text-slate-400 hover:text-rose-400 font-bold px-1.5 py-0.5 cursor-pointer">✕</button>
+              </div>
+            </div>
+          `).join(''));
+        }
+
+        ['koko', 'may', 'marriage'].forEach(group => {
+          const items = ROADMAP_CHECKLISTS[group] || [];
+          const grpChecks = state.roadmapChecks[group] || {};
+          const done = items.filter(x => Boolean(grpChecks[x.id])).length;
+          setText(`badge-list-${group}`, `${done}/${items.length}`);
+
+          setHtml(`checklist-items-${group}`, items.map(item => {
+            const checked = Boolean(grpChecks[item.id]);
+            return `
+              <label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer select-none transition ${
+                checked ? 'bg-obsidian/60 border-emerald-500/30' : 'bg-obsidian border-rim hover:border-indigo-400/40'
+              }">
+                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleRoadmapItem('${group}', '${item.id}')"
+                  class="mt-1 w-4 h-4 rounded text-indigo-500 cursor-pointer shrink-0" />
+                <span class="text-xs text-slate-200 leading-relaxed ${checked ? 'line-through text-slate-500' : ''}">${escapeAttr(item.text)}</span>
+              </label>
+            `;
+          }).join(''));
+        });
+
+        setText('viber-summary-preview', composeViberSummary());
+      } catch (e) {
+        // Safe fallback
+      }
+    }
+
+    function toggleRoadmapItem(group, id) {
+      try {
+        if (!state.roadmapChecks[group]) state.roadmapChecks[group] = {};
+        state.roadmapChecks[group][id] = !state.roadmapChecks[group][id];
+        persistState();
+        renderTab3Roadmap();
+      } catch (e) {
+        showToast('Checklist ပြင်မရပါ', '⚠️');
+      }
+    }
+
+    function toggleBackupDrawer() {
+      try {
+        const panel = document.getElementById('backup-panel');
+        if (panel) panel.classList.toggle('hidden');
+      } catch (e) {
+        // Ignore
+      }
+    }
+
+    function exportJsonData() {
+      try {
+        const text = JSON.stringify(state, null, 2);
+        const ta = document.getElementById('json-backup-textarea');
+        if (ta) ta.value = text;
+        copyToClipboard(text, 'JSON Backup Export & Copy ပြီးပါပြီ! 💾');
+      } catch (e) {
+        showToast('JSON Export လုပ်မရပါ', '⚠️');
+      }
+    }
+
+    function importJsonData() {
+      try {
+        const ta = document.getElementById('json-backup-textarea');
+        const raw = ta ? ta.value.trim() : '';
+        if (!raw) {
+          showToast('Import လုပ်ရန် JSON စာသား ထည့်ပါ', '⚠️');
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.days || !parsed.days['2027-01-01']) {
+          showToast('မှန်ကန်သော 2027 Planner JSON မဟုတ်ပါ', '⚠️');
+          return;
+        }
+        state = sanitizeState(parsed);
+        persistState();
+        switchMainTab(state.activeTab || 1);
+        showToast('JSON Backup Import အောင်မြင်ပါပြီ!', '📥');
+      } catch (err) {
+        showToast('JSON Format မှားယွင်းနေပါသည်', '⚠️');
+      }
+    }
+
+    function resetPlannerData() {
+      try {
+        state = buildDefaultState();
+        persistState();
+        const ta = document.getElementById('json-backup-textarea');
+        if (ta) ta.value = '';
+        switchMainTab(1);
+        showToast('ဒေတာအားလုံး မူလအတိုင်း Reset လုပ်ပြီးပါပြီ', '↻');
+      } catch (e) {
+        showToast('Reset လုပ်မရပါ', '⚠️');
+      }
+    }
+
+    function renderAll() {
+      renderHeaderAndMetrics();
+      if (state.activeTab === 1) renderTab1Schedule();
+      else if (state.activeTab === 2) renderTab2Savings();
+      else if (state.activeTab === 3) renderTab3Roadmap();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      switchMainTab(state.activeTab || 1);
+    });
+  </script>
+</body>
+</html>
+```
